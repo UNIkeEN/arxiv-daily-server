@@ -1,10 +1,1739 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-23T08:58:38Z",
+  "generatedAt": "2026-12-24T09:07:31Z",
   "category": "cs.CL",
   "yearMonth": "2026-12",
-  "paperCount": 836,
+  "paperCount": 902,
   "papers": [
+    {
+      "id": "2612.39766",
+      "arxivId": "2612.39766",
+      "title": "WebsiteBench: Can AI Agents Rebuild Websites Through Browser Exploration?",
+      "briefSummary": "Can AI agents rebuild a website simply by interacting with it?",
+      "coverImageUrl": "",
+      "primaryCategory": "cs.CL",
+      "publishedAt": "2026-12-23",
+      "updatedAt": "2026-12-23",
+      "abstract": "Can AI agents rebuild a website simply by interacting with it? We introduce WebsiteBench, a benchmark of 70 full-stack websites built and reviewed by experts. In each task, an agent has 16 hours to explore a reference website through a browser and build an offline replica that matches its appearance and behavior. The agent can revisit the reference website throughout development but has no access to its source code. We evaluate reconstructions using 46,916 hidden tests covering page responses, visual fidelity, multi-step interactions, and state persistence across restarts. Across eight frontier models, overall test pass rates range from 7.3% to 26.1%. The best-performing model, Claude Opus 5.5, passes 71.2% of tests for individual page responses but only 21.8% of tests for interactive workflows. Our trajectory analysis reveals three failure modes: (1) underexploration, (2) failure to implement observed behavior, and (3) early stopping despite substantial time remaining. Agents fail to reproduce 89.7% of the stateful workflows they explore on the reference websites. In a separate experiment on 18 websites, providing Grok 4.6 with human exploration traces increases its mean per-site score from 2.8% to 9.8%. These findings suggest that both discovering how a website works and translating that understanding into working code remain significant challenges for current AI agents. Code and data are available on the project page: https://website-bench.com/",
+      "authors": [
+        "Yuxuan Zhang",
+        "Yiwen Xie",
+        "Haoxiang Cao",
+        "Shaoyong Li",
+        "Hao Zhang",
+        "Dingjie Song",
+        "Junwen Miao",
+        "Tianlin Qu",
+        "Xinyang Bai",
+        "Yuxuan Wu",
+        "Jiarong Liang",
+        "Songcheng Cai",
+        "Qiulin Shang",
+        "Qiqi Lin",
+        "Rui-Jie Zhu",
+        "Cong Wei",
+        "Ruoxi Ning",
+        "Ziyang Wu",
+        "Yubo Wang",
+        "Cheng Luo",
+        "Haowen Xue",
+        "Yanfu Chen",
+        "Yulin Qiu",
+        "Liya Zhu",
+        "Zonglin Wu",
+        "Yipeng Zhu",
+        "Xinrui Qin",
+        "Xiangchao Chen",
+        "Zelin Zhao",
+        "Zining Huang",
+        "Yueyang Wang",
+        "Zehao Jin",
+        "Wenlong Deng",
+        "Jingyuan Zhang",
+        "Mingyang Gao",
+        "Jingzhe Ding",
+        "Xingwei Qu",
+        "Jiajun Shi",
+        "Keming Wu",
+        "Ziyan Jiang",
+        "Weicheng Gu",
+        "Xian Wu",
+        "Xueguang Ma",
+        "Wentao Ma",
+        "Yi Lu",
+        "Yuyu Zhang",
+        "Jimmy Lin",
+        "Haodong Duan",
+        "Rui Meng",
+        "Ge Zhang",
+        "Dongfu Jiang",
+        "Wenhu Chen",
+        "Ping Nie",
+        "Shen Yan",
+        "Kelsey R. Allen"
+      ],
+      "categories": [
+        "cs.CL",
+        "cs.SE"
+      ],
+      "arxivUrl": "https://arxiv.org/abs/2612.39766",
+      "pdfUrl": "https://arxiv.org/pdf/2612.39766v1",
+      "htmlUrl": "https://arxiv.org/html/2612.39766",
+      "comment": "Project page: https://website-bench.com/"
+    },
+    {
+      "id": "2612.39723",
+      "arxivId": "2612.39723",
+      "title": "Marlin: Recurrent KV Memory for Looped Language Models",
+      "briefSummary": "Pretrained looped language models reuse shared Transformer blocks per token, but achieve 0.0% accuracy on unseen zero-leakage two-hop queries without chain-of-thought (CoT).",
+      "coverImageUrl": "",
+      "primaryCategory": "cs.CL",
+      "publishedAt": "2026-12-23",
+      "updatedAt": "2026-12-23",
+      "abstract": "Pretrained looped language models reuse shared Transformer blocks per token, but achieve 0.0% accuracy on unseen zero-leakage two-hop queries without chain-of-thought (CoT). This failure stems from two bottlenecks. Hidden states exiting a loop lie off the input embedding manifold, and in-place updates lack key-value (KV) memory slots separating intermediate state from the prompt. We introduce Marlin, a parameter-free recurrent KV memory mechanism for looped decoding. Phase 1 projects hidden states onto the input embedding manifold via differentiable soft decoding. Phase 2 writes them into virtual prefix KV slots after the start token so subsequent loops resolve the second hop without CoT. Ablations confirm both components are necessary for post-hoc adaptation. Raw hidden states in identical prefix slots yield zero accuracy, and retrofitting in-place DiscoLoop during brief fine-tuning reaches only 1.7 to 3.7%. Across four open-weight looped models, brief Marlin fine-tuning raises unseen accuracy to 95.5 to 99.6% with 96 to 100% causal swap flips, and single-slot Marlin reaches 85.2% on Ouro without bridge supervision. Overwriting one fixed register on Markovian chains maintains 100% zero-shot accuracy up to 100 hops after short-chain training. On unseen Wikipedia relations, Marlin raises conditioned composability to 83.0%, increases $e_1$-masked real-entity swap sensitivity, and lowers WikiText-2 perplexity. On short prompts on an H100 GPU, four-slot decoding runs 6.3 to 7.0x faster than fixed 24-token CoT. We also document limits on GSM8K, CRUXEval, low-data Greek, sparse SOCRATES coverage, and unmasked Wikipedia swaps. Once equipped with manifold-aligned recurrent KV memory, pretrained looped Transformers execute multi-hop reasoning without explicit CoT.",
+      "authors": [
+        "Konstantinos Sarantinos",
+        "Gregory Sarantinos"
+      ],
+      "categories": [
+        "cs.CL",
+        "cs.LG"
+      ],
+      "arxivUrl": "https://arxiv.org/abs/2612.39723",
+      "pdfUrl": "https://arxiv.org/pdf/2612.39723v1",
+      "htmlUrl": "https://arxiv.org/html/2612.39723",
+      "comment": "17 pages, 5 figures, 7 tables"
+    },
+    {
+      "id": "2612.39682",
+      "arxivId": "2612.39682",
+      "title": "The Hidden Cost of Telling a Retrieval-Augmented Model Its Own Answer",
+      "briefSummary": "Retrieval-augmented models can be steered to a wrong answer by poisoned passages.",
+      "coverImageUrl": "",
+      "primaryCategory": "cs.CL",
+      "publishedAt": "2026-12-23",
+      "updatedAt": "2026-12-23",
+      "abstract": "Retrieval-augmented models can be steered to a wrong answer by poisoned passages. Recent defences resist this by drawing on what the model knows without retrieval, most simply by stating its closed-book answer in the prompt. That answer helps only on questions the model knows. Elsewhere it is the model's own error, and it can pull the model away from correct passages. None of the defence evaluations we found splits clean-passage accuracy by what the model knows, and an average over all questions dilutes this loss. We class each question as known or unknown from three closed-book samples, and we test a minimal form of this defence on ten open-weight models from 1B to 70B parameters. With every passage poisoned, the defence rescues known questions and raises their accuracy by up to 0.43 on nine models. With every passage correct, it harms unknown questions and lowers their accuracy by up to 0.16 on seven models. This loss remains significant on four of them after a Bonferroni correction. Averaged over all questions, it appears as only 0.02 to 0.11 on the seven models. On the two models where both were varied, the stated answer carries both effects more than the label naming its source does. The corruption rate at which the defence breaks even can be measured on the model itself. On two models, the rate measured on one question set predicts whether the defence pays on another in 161 of 177 cases, against 149 for a fixed threshold. Taken from the other model, the rate does no better than that threshold. Whether the defence pays therefore depends on the deployed model, its share of unknown questions and how heavily its corpus is poisoned. Evaluations should report accuracy on known and unknown questions separately.",
+      "authors": [
+        "Talal Ashraf Butt",
+        "Muhammad Iqbal"
+      ],
+      "categories": [
+        "cs.CL",
+        "cs.CR",
+        "cs.IR"
+      ],
+      "arxivUrl": "https://arxiv.org/abs/2612.39682",
+      "pdfUrl": "https://arxiv.org/pdf/2612.39682v1",
+      "htmlUrl": "https://arxiv.org/html/2612.39682",
+      "comment": "20 pages, 5 figures, 10 tables"
+    },
+    {
+      "id": "2612.39676",
+      "arxivId": "2612.39676",
+      "title": "Learning Efficient Linguistic Protocols for Agent Communication",
+      "briefSummary": "Large language model (LLM) agents often exchange verbose and redundant messages, incurring substantial computational overhead.",
+      "coverImageUrl": "",
+      "primaryCategory": "cs.CL",
+      "publishedAt": "2026-12-23",
+      "updatedAt": "2026-12-23",
+      "abstract": "Large language model (LLM) agents often exchange verbose and redundant messages, incurring substantial computational overhead. Yet shorter messages can impose greater reasoning demands on their recipients, and messages of equal length can incur different decoding costs. We propose Efficient Linguistic Protocols for Agent Communication (ELPAC), a lightweight framework that accounts for three dimensions of communication efficiency: sender output length, receiver processing effort, and architecture-specific decoding efficiency. Through curriculum-based reflective optimization, ELPAC learns human-readable communication protocols across multiple tasks without updating model parameters. Across five communication-intensive tasks and five model configurations, ELPAC reduces output token usage by 64% on average while maintaining comparable overall task performance. Our ablations suggest that receiver reasoning feedback can improve cross-task generalization or token efficiency, depending on the model, even when reasoning is disabled at inference time. Beyond token savings, ELPAC increases the number of tokens generated per denoising step by 74% for DiffusionGemma and the mean number of tokens accepted per verification round by 8--22% for speculative decoding models. Together, our work highlights the potential of natural language protocols for efficient and human-auditable multi-agent communication.",
+      "authors": [
+        "Zheng Wei Lim",
+        "Ivan Titov"
+      ],
+      "categories": [
+        "cs.CL",
+        "cs.MA"
+      ],
+      "arxivUrl": "https://arxiv.org/abs/2612.39676",
+      "pdfUrl": "https://arxiv.org/pdf/2612.39676v1",
+      "htmlUrl": "https://arxiv.org/html/2612.39676"
+    },
+    {
+      "id": "2612.39664",
+      "arxivId": "2612.39664",
+      "title": "Accuracy Is Stable, Answers Are Not: Characterizing and Harnessing LLM Answer (In)stability",
+      "briefSummary": "LLMs are commonly evaluated using a single accuracy score, yet under non-greedy decoding an LLM can return different answers to the same question, even with the prompt and decoding configuration held fixed.",
+      "coverImageUrl": "",
+      "primaryCategory": "cs.CL",
+      "publishedAt": "2026-12-23",
+      "updatedAt": "2026-12-23",
+      "abstract": "LLMs are commonly evaluated using a single accuracy score, yet under non-greedy decoding an LLM can return different answers to the same question, even with the prompt and decoding configuration held fixed. We study this answer instability, sampling repeated generations across six models, five benchmarks, and a grid of temperature and top-$p$ values. Our analysis reveals a sharp disconnect between accuracy and stability: within the commonly used temperature range of $0 \\leq T \\leq 1$, benchmark accuracy stays nearly flat while the fraction of prompts with inconsistent answers rises by an average of 48 percentage points. We find that instability is structured: it concentrates on lower-accuracy prompts, persists across temperatures, and is associated with early divergence and consequential branching decisions. Finally, we show that future instability can be predicted from pre-generation features alone, without requiring ground-truth correctness annotation for training. We harness these predictions for a selective self-consistency policy, achieving accuracy competitive with existing adaptive sampling methods, while reducing wall-clock time by 27% on average. Our findings demonstrate that accuracy alone is an incomplete account of model behavior. Given its prevalence and magnitude, answer instability should be considered as a distinct aspect in both benchmarking and deployment.",
+      "authors": [
+        "Leon Swazinna",
+        "Elisabeth Kirsten",
+        "Bruno Demattos Nogueira",
+        "Asja Fischer",
+        "Muhammad Bilal Zafar"
+      ],
+      "categories": [
+        "cs.CL",
+        "cs.AI"
+      ],
+      "arxivUrl": "https://arxiv.org/abs/2612.39664",
+      "pdfUrl": "https://arxiv.org/pdf/2612.39664v1",
+      "htmlUrl": "https://arxiv.org/html/2612.39664",
+      "comment": "27 pages, 13 figures, 22 tables (including appendix)"
+    },
+    {
+      "id": "2612.39608",
+      "arxivId": "2612.39608",
+      "title": "Polyphase Looped Language Models",
+      "briefSummary": "A language model can be viewed as a latent-variable model that infers a latent state from the context and decodes the next token from it.",
+      "coverImageUrl": "",
+      "primaryCategory": "cs.CL",
+      "publishedAt": "2026-12-23",
+      "updatedAt": "2026-12-23",
+      "abstract": "A language model can be viewed as a latent-variable model that infers a latent state from the context and decodes the next token from it. Looped language models use looping as an inductive bias for this inference. They apply one block of layers to the latent state repeatedly, so that the state converges before the next token is decoded, in the hope of better reasoning. No matter how many rounds the loop runs, the state it converges to is a point estimate of the latent state. People, in contrast, are thought to hold a distribution over explanations of what they observe rather than a single explanation, and to judge from a few samples of it. Inspired by this, we estimate the distribution of the latent state. Sampling the latent state directly is costly, since each sample needs a run of the loop of its own. A polyphase looped language model instead parameterizes a neighborhood of the state that its loop has reached with a sinusoidal embedding of a phase, and computes $K$ states in this neighborhood side by side in one forward pass. It predicts with the average of their next-token distributions and is trained on the negative log-likelihood of this average. From 140M to 1.3B parameters, polyphase models reach a lower validation loss and a higher LAMBADA accuracy and CORE than the looped language model Parcae with the same parameters and training tokens, and their training remains stable without any of the techniques that prior looped language models rely on. A model that decodes one state under the same training is comparable to Parcae. Polyphase models also reach the final loss of Parcae with fewer training tokens and generate tokens faster. Directly after pretraining, they score higher than Parcae on ARC, HellaSwag, PIQA and BBH at every size. After the same post-training on math problems, they solve more problems of GSM8K and MATH-500 at 370M parameters and above.",
+      "authors": [
+        "Zekun Wang",
+        "Shijie Geng",
+        "Huiyuan Chen",
+        "Chuanneng Sun",
+        "Zekai Wang",
+        "Yingqiang Ge"
+      ],
+      "categories": [
+        "cs.CL"
+      ],
+      "arxivUrl": "https://arxiv.org/abs/2612.39608",
+      "pdfUrl": "https://arxiv.org/pdf/2612.39608v1",
+      "htmlUrl": "https://arxiv.org/html/2612.39608",
+      "comment": "11 pages"
+    },
+    {
+      "id": "2612.39601",
+      "arxivId": "2612.39601",
+      "title": "SIEVE: Schema-Adaptive Moral Evidence Selection for Large Language Models",
+      "briefSummary": "Moral judgments of large language models (LLMs) depend on which moral considerations are applied to a scenario, yet prompting methods leave this choice implicit and unlearned.",
+      "coverImageUrl": "",
+      "primaryCategory": "cs.CL",
+      "publishedAt": "2026-12-23",
+      "updatedAt": "2026-12-23",
+      "abstract": "Moral judgments of large language models (LLMs) depend on which moral considerations are applied to a scenario, yet prompting methods leave this choice implicit and unlearned. We propose SIEVE (Schema-Informed Evidence Valuation and Exposure), which is a framework for scenario-adaptive selection of moral evidence. Grounded in Neo-Kohlbergian theory, SIEVE generates arguments from three complementary moral schemas, and a learned gate allocates how much of each argument a frozen target LLM observes. The gate is warm-started on a small set of LLM-labeled scenarios and then optimized with outcome rewards from human community judgments. Across three moral reasoning benchmarks and two target LLMs, SIEVE achieves the best average performance, outperforming prompting and reinforcement learning baselines. Human evaluation shows that the gate's schema selections become increasingly aligned with human judgments of schema appropriateness over training. Ablations further show that the gains stem from the direction of allocation: which moral lens is emphasized for each scenario matters more than the amount of evidence the target sees.",
+      "authors": [
+        "San Kim",
+        "Jihyun Lee",
+        "Yejin Jeon",
+        "Xiaoyuan Yi",
+        "Xing Xie"
+      ],
+      "categories": [
+        "cs.CL",
+        "cs.AI"
+      ],
+      "arxivUrl": "https://arxiv.org/abs/2612.39601",
+      "pdfUrl": "https://arxiv.org/pdf/2612.39601v1",
+      "htmlUrl": "https://arxiv.org/html/2612.39601",
+      "comment": "34 pages"
+    },
+    {
+      "id": "2612.39591",
+      "arxivId": "2612.39591",
+      "title": "Positional Inference for Stronger Attacks on Language Models",
+      "briefSummary": "Optimization-based adversarial attacks on large language models (LLMs) perform coordinate descent over a fixed set of token positions.",
+      "coverImageUrl": "",
+      "primaryCategory": "cs.CL",
+      "publishedAt": "2026-12-23",
+      "updatedAt": "2026-12-23",
+      "abstract": "Optimization-based adversarial attacks on large language models (LLMs) perform coordinate descent over a fixed set of token positions. While seminal works focus exclusively on suffix-based attacks, recent studies suggest that inserting tokens into alternate positions (prefix and infix) can achieve higher attack success rates (ASR). Although methods that move beyond suffixes often improve ASR, their position selection usually relies on architecture-dependent heuristics. We cast position selection as Bayesian inference: intermediate optimizer evaluations that existing attacks discard serve as observations about which positions are worth attacking, and existing heuristics can be formulated as prior beliefs about impactful positions. Because the resulting posteriors are Gaussian, beliefs inferred from individual attacks can be merged in closed form, so computation spent attacking one model becomes a positional prior for attacking another. Across 12 LLMs ranging from 0.6B to 32B parameters, and despite the exploration cost of jointly inferring positions and optimizing tokens, our attack improves mean ASR by 14.0 percentage points over suffix-based GCG and 3.8 points over attention-guided SlotGCG, averaged over six judges. The inferred posteriors reveal that vulnerability concentrates at both ends of the prompt, reconciling conflicting reports that favor suffixes or prefixes, yet correlates only weakly with the attention signal current heuristics rely on. Positional knowledge also demonstrates transfer to black-box: a fixed allocation from posteriors merged across the other 11 models improves on transferred attention heuristics by 4.8 points and use of posterior inference achieves the same ASR as baselines with nearly a quarter of the queries. Our results suggest that where to attack is learnable, transferable, and enables an important form of adaptive attacks for language models.",
+      "authors": [
+        "Chia Wei Fong",
+        "Matthew Wicker"
+      ],
+      "categories": [
+        "cs.CL"
+      ],
+      "arxivUrl": "https://arxiv.org/abs/2612.39591",
+      "pdfUrl": "https://arxiv.org/pdf/2612.39591v1",
+      "htmlUrl": "https://arxiv.org/html/2612.39591",
+      "comment": "Accepted at ICLR 2027"
+    },
+    {
+      "id": "2612.39538",
+      "arxivId": "2612.39538",
+      "title": "Majstroj: Benchmarking Machine Translation from Classical Chinese into Esperanto with Limited Parallel Data",
+      "briefSummary": "Esperanto was designed as a neutral second language, and translation into it makes a text available to readers of many first languages on equal terms.",
+      "coverImageUrl": "",
+      "primaryCategory": "cs.CL",
+      "publishedAt": "2026-12-23",
+      "updatedAt": "2026-12-23",
+      "abstract": "Esperanto was designed as a neutral second language, and translation into it makes a text available to readers of many first languages on equal terms. Machine translation resources for Esperanto, however, pair it with European languages, and no public benchmark pairs it with Classical Chinese, a language that leaves implicit much of what Esperanto grammar must mark. We introduce Majstroj, a benchmark of 6,194 parallel sentence groups from four foundational works of early Chinese philosophy, the Mozi, Zhuangzi, Mengzi and Xunzi, with published Esperanto translations by Teruhiro Sasaki, used with permission. On held-out chapters we compare zero-shot translation, pivot languages, preceding context, few-shot prompting and fine-tuning. Examples retrieved by their similarity to the source help every model far more than random examples, pivots or context, and the best retrieval setting outperforms every zero-shot system. Fine-tuning on the full training pool raises chrF++ above retrieval for all five language models tested. Quality also varies with the kind of writing: technical passages are hardest, and where the source omits a subject, systems agree with the translator's choice in only about a quarter of the passages. Restoring the omitted subjects before translation does not help.",
+      "authors": [
+        "Junhong Liang",
+        "Bochuan Li"
+      ],
+      "categories": [
+        "cs.CL"
+      ],
+      "arxivUrl": "https://arxiv.org/abs/2612.39538",
+      "pdfUrl": "https://arxiv.org/pdf/2612.39538v1",
+      "htmlUrl": "https://arxiv.org/html/2612.39538",
+      "comment": "26 pages, 4 figures, 24 tables"
+    },
+    {
+      "id": "2612.39523",
+      "arxivId": "2612.39523",
+      "title": "Assessing the capabilities of modern LLMs for Guarani: From tokenization to language understanding, reasoning, and speech recognition",
+      "briefSummary": "Advances in multilingual language models have considerably expanded the range of languages and tasks addressed by natural language processing (NLP) technologies.",
+      "coverImageUrl": "",
+      "primaryCategory": "cs.CL",
+      "publishedAt": "2026-12-23",
+      "updatedAt": "2026-12-23",
+      "abstract": "Advances in multilingual language models have considerably expanded the range of languages and tasks addressed by natural language processing (NLP) technologies. However, the unequal representation of languages in NLP research and AI development continues to limit the extent to which these advances benefit low-resource languages. This paper presents a comprehensive empirical assessment of contemporary AI technologies for Guarani, an indigenous, low-resource language in NLP. Through four independent experimental studies, we examine the capabilities of modern LLMs across distinct language-processing tasks: i) text tokenization; ii) language generation and translation; iii) mathematical reasoning; and iv) automatic speech recognition (ASR). Our results show that larger vocabularies and language-specific specialization do not necessarily ensure more efficient tokenization, while translation fidelity and linguistic validity do not consistently align. The mathematical reasoning experiments reveal substantial performance disparities between Guarani and Spanish, despite identical mathematical content. In ASR, a large-scale multilingual system substantially outperforms a model specifically fine-tuned for Guarani. Collectively, the findings provide a broad empirical overview of the current state of AI support for Guarani, identify persistent technological and evaluation challenges, and inform future research and development of Guarani language technologies.",
+      "authors": [
+        "Jorge Saldivar",
+        "Marvin Aguero",
+        "Luca Cernuzzi"
+      ],
+      "categories": [
+        "cs.CL",
+        "cs.AI"
+      ],
+      "arxivUrl": "https://arxiv.org/abs/2612.39523",
+      "pdfUrl": "https://arxiv.org/pdf/2612.39523v1",
+      "htmlUrl": "https://arxiv.org/html/2612.39523"
+    },
+    {
+      "id": "2612.39475",
+      "arxivId": "2612.39475",
+      "title": "RadFACETS: A Multi-Modality Resource of Physician Ratings of Generated Reports for Validating Report Evaluation Metrics",
+      "briefSummary": "Report generation now extends beyond chest X-ray to CT, MRI, ultrasound and histopathology.",
+      "coverImageUrl": "",
+      "primaryCategory": "cs.CL",
+      "publishedAt": "2026-12-23",
+      "updatedAt": "2026-12-23",
+      "abstract": "Report generation now extends beyond chest X-ray to CT, MRI, ultrasound and histopathology. However, the automatic metrics used to evaluate these reports were mostly designed, trained and validated on chest X-ray reports, and their validity for other modalities is largely untested. No public expert-annotated set rates both the overall quality and individual aspects of system outputs from several modalities and body regions with one rubric. We present RadFACETS, a resource for developing and validating report evaluation metrics with 1,802 reference-candidate report pairs from 1,301 studies. Its seven subsets cover chest X-ray, chest CT, head CT, brain MRI, brain tumor MRI, ultrasound of the breast, thyroid and liver, and histopathology of endometrial carcinoma. The candidates are outputs of 24 report generation systems, supplemented in two subsets by candidates constructed from report text. Sixteen physicians rate the candidates against their references for overall quality, completeness, correctness, agreement on the main diagnosis, safety risk and presentation. Inter-physician agreement on overall quality ranges from 0.48 to 0.93 in Spearman's rho across subsets. We evaluate 17 metrics within each subset, with inter-physician agreement as the benchmark for metric-physician agreement. Pooled over the five subsets with 200 pairs, none of the 13 metrics evaluated in all of them matches inter-physician agreement, and the best falls short by 0.11. The leading metrics differ between subsets. We release the candidate reports, physician ratings and per-case metric scores of six subsets, divided into development and test data.",
+      "authors": [
+        "Johannes Moll",
+        "Jean-Philippe Corbeil",
+        "Ruochen Li",
+        "Juampablo E. Heras Rivera",
+        "Jingsong Liu",
+        "Tristan Lemke",
+        "Lea Schumann",
+        "Lena Schmitzer",
+        "Jannik Kahmann",
+        "Era Stambollxhiu",
+        "Celine Dürner",
+        "Yidan Zhang",
+        "Baojie Wen",
+        "Catherine Po Ling Chan",
+        "Sara Haseli",
+        "Joe O'Sullivan",
+        "Thaddeus Wright",
+        "Napas Tiras",
+        "Jiale Yu",
+        "Ayako Ura",
+        "Abiram Sandralegar",
+        "Lukas Sveikata",
+        "Douglas Teodoro",
+        "Han Li",
+        "Yuan Bi",
+        "Alison Noble",
+        "Nassir Navab",
+        "Mehmet Kurt",
+        "Jalal Andre",
+        "Daniel Rückert",
+        "Paul Vozila",
+        "Asma Ben Abacha",
+        "Lisa C. Adams",
+        "Keno K. Bressem"
+      ],
+      "categories": [
+        "cs.CL",
+        "cs.AI"
+      ],
+      "arxivUrl": "https://arxiv.org/abs/2612.39475",
+      "pdfUrl": "https://arxiv.org/pdf/2612.39475v1",
+      "htmlUrl": "https://arxiv.org/html/2612.39475",
+      "comment": "21 pages, 3 figures, 14 tables. Data and code: https://github.com/jomoll/RADFACETS"
+    },
+    {
+      "id": "2612.39410",
+      "arxivId": "2612.39410",
+      "title": "E-LongRAG: Adaptive Post-Retrieval Filtering for Efficient Long-Context Retrieval-Augmented Generation",
+      "briefSummary": "Retrieval-Augmented Generation (RAG) faces a trade-off between preserving multi-document context and controlling inference cost.",
+      "coverImageUrl": "",
+      "primaryCategory": "cs.CL",
+      "publishedAt": "2026-12-23",
+      "updatedAt": "2026-12-23",
+      "abstract": "Retrieval-Augmented Generation (RAG) faces a trade-off between preserving multi-document context and controlling inference cost. Short-passage retrieval (100-300 tokens) fragments multi-hop evidence, while LongRAG (~4,000-token chunks) improves recall at the cost of long prompts, high pre-fill latency, and distractor noise. We present E-LongRAG, a post-retrieval filtering pipeline that separates coarse retrieval from prompt construction. It combines multi-passage pooled dense indexing with Okapi BM25 via Reciprocal Rank Fusion (RRF), splits retrieved chunks into paragraphs scored by a 22M-parameter MiniLM cross-encoder, and filters them using a query-adaptive threshold $τ(q) = \\max(τ_{\\min}, μ_s - ασ_s)$ with cosine deduplication. On 200 HotpotQA validation queries with Qwen2.5-1.5B-Instruct, E-LongRAG cuts prompt length by 70%, lowers end-to-end GPU latency by 1.8x, preserves Exact Match (46.0%), and raises Answer Token F1 from 25.0% to 34.0%. In 8,000-token haystack tests across five depths, it keeps accuracy constant across all positions while running 2.95x faster. An optional 50% cascade pre-pruning step further cuts prompt length by 81% and reduces cross-encoder latency by 30%.",
+      "authors": [
+        "Pranav Vinodh"
+      ],
+      "categories": [
+        "cs.CL"
+      ],
+      "arxivUrl": "https://arxiv.org/abs/2612.39410",
+      "pdfUrl": "https://arxiv.org/pdf/2612.39410v1",
+      "htmlUrl": "https://arxiv.org/html/2612.39410",
+      "comment": "5 pages, 4 figures, 2 tables. Code and Colab evaluation notebooks available at https://github.com/Pranav-Vinodh/Efficient-LongRAG-E-LongRAG"
+    },
+    {
+      "id": "2612.39360",
+      "arxivId": "2612.39360",
+      "title": "Inthanon OCR: Thai Document and Handwriting Recognition with a 0.85B-Parameter Model",
+      "briefSummary": "We describe Inthanon OCR, a vision-language model with 853M parameters that reads Thai documents, Thai handwriting and marked regions of a page.",
+      "coverImageUrl": "",
+      "primaryCategory": "cs.CL",
+      "publishedAt": "2026-12-23",
+      "updatedAt": "2026-12-23",
+      "abstract": "We describe Inthanon OCR, a vision-language model with 853M parameters that reads Thai documents, Thai handwriting and marked regions of a page. It is the open parser OvisOCR3, fine-tuned on public, synthetic and private school data and then trained with three small rounds of reinforcement learning. On ThaiOCRBench, with small images enlarged for all systems, it scores 69.02, against 49.85 for OvisOCR3 and 63.00 for Typhoon OCR 2 2B, which has 2.6 times as many parameters. The lead over Typhoon is 6.03 points (95% confidence interval 4.74 to 7.29), or 4.84 (3.62 to 6.05) when the HTML tables of both have the same line layout. About half of the 6.03 points comes from two key information tasks for which we wrote training questions in the style of the benchmark. In page parsing we find no clear gain over the base model. On the Thai pages of MDPBench Inthanon OCR scores 86.5 and OvisOCR3 85.9, and on the Thai pages of SEA-DocBench the errors are 0.086 and 0.083; neither difference is significant. On OmniDocBench it scores 95.54, below the 96.04 of OvisOCR3, and on olmOCR-bench 83.2, below OvisOCR3 (83.8) and Typhoon (84.8). It is ahead of Typhoon on MDPBench, OmniDocBench and SEA-DocBench, but on the Thai pages of MDPBench alone that lead is not significant. The final model missed one of the limits we had set on our own test pages. We kept it as an exception, decided before we knew its public scores. We report what helped and what did harm in training, including a reward that taught the model to write tables where there are none. ThaiOCRBench guided the whole development, so its scores are development results and not results on an unseen test.",
+      "authors": [
+        "Phurinat Polasa",
+        "Thanapon Thanadunpremdet",
+        "Pattarapol Vanitchayakitpaiboon",
+        "Phatthanasak Kraiduang",
+        "Kritpawit Soongswang",
+        "Narabodee Rodjananant",
+        "Phasin Petluechai",
+        "Saksorn Ruangtanusak"
+      ],
+      "categories": [
+        "cs.CL",
+        "cs.CV"
+      ],
+      "arxivUrl": "https://arxiv.org/abs/2612.39360",
+      "pdfUrl": "https://arxiv.org/pdf/2612.39360v1",
+      "htmlUrl": "https://arxiv.org/html/2612.39360",
+      "comment": "38 pages, 17 figures, 24 tables. Model weights: https://huggingface.co/Mahasamut-Lab/inthanon-ocr-th"
+    },
+    {
+      "id": "2612.39351",
+      "arxivId": "2612.39351",
+      "title": "myFineNER: A Fine-Grained Burmese NER Benchmark with Transformer Models and Multilingual LLM Evaluation",
+      "briefSummary": "Burmese Named Entity Recognition (NER) remains challenging due to limited annotated resources, ambiguous word boundaries, lack of capitalization, and fine-grained semantic distinctions.",
+      "coverImageUrl": "",
+      "primaryCategory": "cs.CL",
+      "publishedAt": "2026-12-23",
+      "updatedAt": "2026-12-23",
+      "abstract": "Burmese Named Entity Recognition (NER) remains challenging due to limited annotated resources, ambiguous word boundaries, lack of capitalization, and fine-grained semantic distinctions. We introduce myFineNER, a fine-grained Burmese NER benchmark with parallel POS annotation, covering 18 entity types across formal news-style and spoken/colloquial Burmese. The corpus contains 4,918 sentences, labeled with an LLM-assisted pipeline and then corrected token-by-token by native speakers. Inter-annotator agreement on an independently labeled subset is high (Fleiss' $κ$ = 0.94). We benchmark CRF, BiLSTM-CRF, multilingual transformers, multi-task POS+NER transformers, and five prompt-based multilingual LLMs. Fine-tuned transformers perform best (XLM-R Large, 0.8319 micro-F1, 0.7492 macro-F1). POS features give small gains for the plain CRF model, while an auxiliary POS objective does not yield a statistically significant improvement in NER micro-F1 for the tested transformers. Among the LLMs, Gemini-2.5-Flash performs best but still scores below the best fine-tuned model; Gemma-4 follows, and the other three LLMs are much weaker. Traditional models lose sharply across the formal--spoken divide while transformers degrade much less, and remaining errors concentrate on fine-grained type distinctions and temporal-expression boundaries.",
+      "authors": [
+        "Hein Min Thu",
+        "Phoo Phoo Thit",
+        "Pyae Bhone Moe",
+        "Aye Hninn Khine"
+      ],
+      "categories": [
+        "cs.CL"
+      ],
+      "arxivUrl": "https://arxiv.org/abs/2612.39351",
+      "pdfUrl": "https://arxiv.org/pdf/2612.39351v1",
+      "htmlUrl": "https://arxiv.org/html/2612.39351",
+      "comment": "25 pages. Presented orally at the 40th Pacific Asia Conference on Language, Information and Computation (PACLIC 40), Taipei, Taiwan, December 2026"
+    },
+    {
+      "id": "2612.39258",
+      "arxivId": "2612.39258",
+      "title": "Evaluating Domain-Specific Language Models for Medical Report-Trial Linkage on a Large Expert-Curated Dataset: A Case Study on Schizophrenia Trials",
+      "briefSummary": "In evidence-based medicine, published reports on clinical trials are often never linked to their corresponding trial, a gap that undermines the systematic reviews and meta-analyses built on this evidence.",
+      "coverImageUrl": "",
+      "primaryCategory": "cs.CL",
+      "publishedAt": "2026-12-23",
+      "updatedAt": "2026-12-23",
+      "abstract": "In evidence-based medicine, published reports on clinical trials are often never linked to their corresponding trial, a gap that undermines the systematic reviews and meta-analyses built on this evidence. Because no suitable benchmark existed to study this problem, we constructed one from a Cochrane-originating schizophrenia study-based register, spanning 23,696 reports and 16,125 trials, and use it to evaluate state-of-the-art general-purpose and biomedical embedding models under a realistic, noisy, partially multilingual retrieval setting. Additionally, we show that contrastive fine-tuning alone already substantially improves report-trial linkage performance, raising R@1 from 78.8 for the largest domain-specific model evaluated (7B parameters) to 84.8 with a model 60 times smaller. This fine-tuned model also outperforms OpenAI's much larger general-purpose text-embedding-3-large model. Training on human-annotated medical concepts further improves the model's ability to extract those concepts, with limited benefit for the linkage task itself.",
+      "authors": [
+        "Joshua Oehms",
+        "Alessandro Rodolico",
+        "Juraj Vladika",
+        "Alexandre Mercier",
+        "Irene Bighelli",
+        "Johannes Schneider-Thoma",
+        "Farhad Shokraneh",
+        "Stefan Leucht",
+        "Florian Matthes"
+      ],
+      "categories": [
+        "cs.CL",
+        "cs.IR"
+      ],
+      "arxivUrl": "https://arxiv.org/abs/2612.39258",
+      "pdfUrl": "https://arxiv.org/pdf/2612.39258v1",
+      "htmlUrl": "https://arxiv.org/html/2612.39258",
+      "comment": "Accepted to the First Workshop on Evaluating LLMs for Specialized Domains (Eval4SD) @ KONVENS 2026"
+    },
+    {
+      "id": "2612.39218",
+      "arxivId": "2612.39218",
+      "title": "Does Reasoning Really Make LLMs Safer? A Capability-Dependent Study under Adversarial Inference",
+      "briefSummary": "Explicit reasoning is increasingly promoted as a test-time safety mechanism, on the intuition that a model that \"thinks before answering\" will catch and refuse harmful requests.",
+      "coverImageUrl": "",
+      "primaryCategory": "cs.CL",
+      "publishedAt": "2026-12-23",
+      "updatedAt": "2026-12-23",
+      "abstract": "Explicit reasoning is increasingly promoted as a test-time safety mechanism, on the intuition that a model that \"thinks before answering\" will catch and refuse harmful requests. We show this intuition is wrong as often as it is right: whether structured reasoning helps or hurts depends on model scale within a family and differs across families, and end-to-end metrics hide why. Freezing one structured trace and reusing it across all Best-of-N (BoN) candidates, we separate whether a model keeps its reasoning on a safe path (reasoning control) from whether it turns that reasoning into a complete answer (response realization). Across clean and poisoned reward selection, ST-BoN exhibits scale- and family-dependent effects: it harms smaller Qwen3.5 models but becomes safer and more competitive at larger scales, while Gemma-4 shows weaker and less consistent gains. Stage-wise analysis shows that reasoning control improves with scale in both families, but only Qwen3.5 consistently translates this improvement into more complete and preferred responses; larger Gemma-4 models often bypass the structured protocol. Moreover, visible reasoning drift is associated with harm but does not fully explain it, and token-level signals predict drift only weakly. ST-BoN is therefore not a reliable standalone defense, but a conditional magnifier of existing safety tendencies. This paper includes examples of potentially offensive, harmful and toxic language for research and analysis purposes.",
+      "authors": [
+        "Po-Hsuan Wen",
+        "Jia-Chi Liou",
+        "Zhi-Yi Chin",
+        "Yu-Kuan Fu",
+        "Chun-Ying Huang",
+        "Ping-Chun Hsieh"
+      ],
+      "categories": [
+        "cs.CL"
+      ],
+      "arxivUrl": "https://arxiv.org/abs/2612.39218",
+      "pdfUrl": "https://arxiv.org/pdf/2612.39218v1",
+      "htmlUrl": "https://arxiv.org/html/2612.39218"
+    },
+    {
+      "id": "2612.39187",
+      "arxivId": "2612.39187",
+      "title": "How Many Lives Does Your Cat Have? On the Objective Evaluation of Cross-Lingual Knowledge Collapse in LLMs",
+      "briefSummary": "Cross-lingual consistency is widely treated as a desirable property in large language models (LLMs), yet many answers objectively differ across languages (e.g., proverbially, a cat has nine lives in English but seven in...",
+      "coverImageUrl": "",
+      "primaryCategory": "cs.CL",
+      "publishedAt": "2026-12-23",
+      "updatedAt": "2026-12-23",
+      "abstract": "Cross-lingual consistency is widely treated as a desirable property in large language models (LLMs), yet many answers objectively differ across languages (e.g., proverbially, a cat has nine lives in English but seven in German). Evaluating models solely for language-invariant answers therefore risks penalizing or overwriting local knowledge with dominant defaults. Unlike benchmarks expecting translated answers or probing country-cued customs, we introduce a native-speaker-validated benchmark of objectively divergent facts pairing English with German, French, Hindi, and Turkish. We evaluate 14 LLMs by asking identical questions in English and each non-English language, either uncued or with explicit language or country cues (e.g., \"in German\", \"in the US\"). Uncued responses collapse in opposite directions. On facts bound to one language, accuracy drops from 87.0% in English to 55.9% in non-English prompts, while wrong-culture answers rise 6.8x (2.9% to 19.6%). Conversely, on pluricentric standards varying across countries, uncued English reflects international defaults, matching our US reference at 44.3% versus 75.7% in non-English prompts. Explicit US cues largely resolve this pluricentric ambiguity, yet explicit language cues still leave 8.9% English answers on language-bound prompts. Finally, larger models close the accuracy gap, yet English collapse grows to 62.5% of remaining errors across providers.",
+      "authors": [
+        "Katharina Sommer",
+        "Fabian Karl",
+        "Florian Matthes"
+      ],
+      "categories": [
+        "cs.CL"
+      ],
+      "arxivUrl": "https://arxiv.org/abs/2612.39187",
+      "pdfUrl": "https://arxiv.org/pdf/2612.39187v1",
+      "htmlUrl": "https://arxiv.org/html/2612.39187",
+      "comment": "18 pages (8 pages main text, 6 figures, 12 tables)"
+    },
+    {
+      "id": "2612.39131",
+      "arxivId": "2612.39131",
+      "title": "ufakzeka-2: Building and Evaluating a 1.5B-Parameter Turkish-First Language Model",
+      "briefSummary": "ufakzeka-2 is an open Turkish-first language model of 1.51 billion parameters built from Qwen3.5-2B-Base.",
+      "coverImageUrl": "",
+      "primaryCategory": "cs.CL",
+      "publishedAt": "2026-12-23",
+      "updatedAt": "2026-12-23",
+      "abstract": "ufakzeka-2 is an open Turkish-first language model of 1.51 billion parameters built from Qwen3.5-2B-Base. We rebuilt its vocabulary with 20,000 Turkish merges (1.652 tokens per Turkish word against 2.315), continued pretraining on 35B tokens, about 70 percent of them Turkish, and post-trained it for Turkish chat, tool calling, answering from a given text, spoken replies and maths, keeping seven stages as weight blends chosen by paired tests and ending with a self-contrast preference pass against copying in follow-up turns. Against the unpruned Qwen3.5-2B instruct model in the same harness it is higher on TurkishMMLU (50.6 against 41.9), Turkish grade-school maths (61.2 against 42.1) and grounded answering in its trained format (XQuAD-tr F1 63.9 against 38.7), calls a tool on 1 of 150 requests that no offered tool fits (reference 44.0 percent), and is lower on English, code (HumanEval+ 29.3 against 50.6) and English IFEval, missing all four of its targets there; two 4B models are ahead on 16 of 24 and 15 of 20 rows. It also misses its targets on strict tool-call accuracy (54.0 against 60) and, with a one-message prompt that does not use its trained system text, on wrongly refused answerable questions (10.3 against at most 10), and the final pass reduced but did not remove copying on follow-up requests, where the model copied its previous reply on 132 of 218 such requests before the pass and on 48 after it. The 4-bit GGUF file (Q4_K_M) keeps 98.75 percent of the full-precision model's total score and meets our release rules, but misses one line of a long-document check by one item. Neither 3-bit file (Q3_K_M) passed the rules, and we release the one made with quantisation-aware distillation (96.47 percent) as a stated exception. Weights are released under Apache-2.0.",
+      "authors": [
+        "Sait Furkan Teke"
+      ],
+      "categories": [
+        "cs.CL",
+        "cs.LG"
+      ],
+      "arxivUrl": "https://arxiv.org/abs/2612.39131",
+      "pdfUrl": "https://arxiv.org/pdf/2612.39131v1",
+      "htmlUrl": "https://arxiv.org/html/2612.39131",
+      "comment": "12 pages (text on pages 1 to 10, references on pages 10 to 12). Models, cards, attribution and code: https://huggingface.co/ufakai/ufakzeka-2, https://huggingface.co/ufakai/ufakzeka-2-GGUF, https://huggingface.co/ufakai/ufakzeka-2-base, https://github.com/ufakai/ufakzeka-2"
+    },
+    {
+      "id": "2612.39126",
+      "arxivId": "2612.39126",
+      "title": "Multilingual LLM Judges Reward Agreement with the Prompt's Language",
+      "briefSummary": "LLM judges label preference data and rank models across languages, and may favor English.",
+      "coverImageUrl": "",
+      "primaryCategory": "cs.CL",
+      "publishedAt": "2026-12-23",
+      "updatedAt": "2026-12-23",
+      "abstract": "LLM judges label preference data and rank models across languages, and may favor English. Earlier comparisons often let language vary with correctness or content, so they cannot tell English preference from prompt agreement. We separate the two with content-matched responses and a prompt-only intervention in 22 judge configurations and 23 language subsets. Translating only the prompt into English, with both responses fixed, raises selection of a fully English response from 1.5-3.9% to 71.0-76.4% in five judges. The choice follows the prompt's language. The reversal replicates on further benchmarks, dedicated judge and reward models, and Chatbot Arena, where the intervention lowers three judges' agreement with original-prompt human votes on mixed-language pairs from 0.70-0.79 to chance. The prompt's language acts as a tie-breaker. It decides content-matched comparisons, where a response with 40% English sentences wins a median 1.7% of order-consistent comparisons, partly through a mixing penalty, and on voter ties it favors the prompt-language response in 63-79%. An English prompt also raises accuracy by 6-13 points in four judges when the better response contains English. Judge-labeled preference data can therefore reward answering in the prompt's language over answering better, and our released protocol measures this criterion apart from quality.",
+      "authors": [
+        "Hyunjung Byun",
+        "Minkyoung Kim",
+        "Yoonhyuk Choi",
+        "Beakcheol Jang"
+      ],
+      "categories": [
+        "cs.CL"
+      ],
+      "arxivUrl": "https://arxiv.org/abs/2612.39126",
+      "pdfUrl": "https://arxiv.org/pdf/2612.39126v1",
+      "htmlUrl": "https://arxiv.org/html/2612.39126",
+      "comment": "31 pages, 8 figures, 35 tables"
+    },
+    {
+      "id": "2612.39124",
+      "arxivId": "2612.39124",
+      "title": "The Data Foundations of Multimodal Intelligence: Part 1 Constructing Text and Visual Data for Pretraining and Mid-training",
+      "briefSummary": "Training corpora drawn from the same sources can supply different supervision.",
+      "coverImageUrl": "",
+      "primaryCategory": "cs.CL",
+      "publishedAt": "2026-12-23",
+      "updatedAt": "2026-12-23",
+      "abstract": "Training corpora drawn from the same sources can supply different supervision. Extracting a table as prose may retain its values but lose their units. Keeping a search result in an agent's context does not require training the model to predict that result. We survey how such decisions shape text and visual data for pretraining and mid-training, including continued pretraining and annealing. For text, we examine web pages, specialist documents, books, code, and synthetic corpora, followed by multilingual alignment, long-context examples, and interaction trajectories. For vision, we trace how interleaved documents and videos are collected and how captions, spatial annotations, and multi-image tasks are derived from them. Within each category, we distinguish reuse of source material from reuse of methods, reconstruct the common processing steps, and compare the targets and verification procedures of individual datasets. These distinctions clarify what corpus statistics alone cannot establish: whether synthetic text adds independent evidence, whether evaluation data have been excluded, which material can be redistributed, and the model's exposure to each modality.",
+      "authors": [
+        "Di Yin",
+        "Junru Lu",
+        "Xinyi Dai",
+        "Lingfeng Qiao",
+        "Yunjia Xi",
+        "Qinglong Zhang",
+        "Yun Liu",
+        "Zhijun Chen"
+      ],
+      "categories": [
+        "cs.CL"
+      ],
+      "arxivUrl": "https://arxiv.org/abs/2612.39124",
+      "pdfUrl": "https://arxiv.org/pdf/2612.39124v1",
+      "htmlUrl": "https://arxiv.org/html/2612.39124",
+      "comment": "226 pages, 678 references"
+    },
+    {
+      "id": "2612.39101",
+      "arxivId": "2612.39101",
+      "title": "Learning at the Frontier: Targeted Reinforcement Learning for Deep Research Agents",
+      "briefSummary": "A deep research agent receives an open-ended task, that is, the pairing of a query and a rubric, retrieves multi-source evidence, and writes a long answer that can be checked.",
+      "coverImageUrl": "",
+      "primaryCategory": "cs.CL",
+      "publishedAt": "2026-12-23",
+      "updatedAt": "2026-12-23",
+      "abstract": "A deep research agent receives an open-ended task, that is, the pairing of a query and a rubric, retrieves multi-source evidence, and writes a long answer that can be checked. Training commonly uses the rubric-item pass rate as the trajectory reward. After the dataset is fixed, once a task is mastered, the scores of trajectories on that task pack together, and the relative update in the group becomes weak. Existing methods mostly rewrite only the rubric items while keeping the original query, to recover discrimination, and they therefore easily turn facts that the query does not state into new scoring conditions. After a task is mastered, this paper rewrites the whole task with unused items from the trajectories: the new facts are taken from evidence that has already been retrieved, that the query and the rubric have not yet used, and that is logically connected to the old requirements, and the query and the rubric items are then rewritten together. On Qwen3-8B, the pipeline improves all six datasets over supervised fine-tuning, and reaches the current best among same-size deep research agents on a wide range of datasets, with more stable training than rewriting only the rubric items.",
+      "authors": [
+        "Can Wang",
+        "Haoran Chen",
+        "Yicheng Liu",
+        "Ding Hao",
+        "Hongzhan Lin",
+        "Zhaoyang Liu",
+        "Zhiying Tu"
+      ],
+      "categories": [
+        "cs.CL",
+        "cs.AI"
+      ],
+      "arxivUrl": "https://arxiv.org/abs/2612.39101",
+      "pdfUrl": "https://arxiv.org/pdf/2612.39101v1",
+      "htmlUrl": "https://arxiv.org/html/2612.39101",
+      "comment": "Preprint. 21 pages, 5 figures"
+    },
+    {
+      "id": "2612.39087",
+      "arxivId": "2612.39087",
+      "title": "Reusing Parallel Drafters Across Models and Tokenizers for Speculative Decoding",
+      "briefSummary": "Parallel drafters such as DFlash achieve state-of-the-art speedups in speculative decoding.",
+      "coverImageUrl": "",
+      "primaryCategory": "cs.CL",
+      "publishedAt": "2026-12-23",
+      "updatedAt": "2026-12-23",
+      "abstract": "Parallel drafters such as DFlash achieve state-of-the-art speedups in speculative decoding. However, they are target-specific because they condition on the hidden states of the target LLM. Training a new drafter from scratch for every target is costly, while new LLMs are released frequently. We therefore propose DraftPort, a simple method that reuses trained DFlash drafters for new targets. With a small calibration set, DraftPort learns an affine map from the new target's hidden states to those the drafter was trained on. It also supports targets with a different tokenizer by pairing the tokens that end at the same character. This simple method is enough to transfer a drafter across model families. A DFlash drafter trained for Qwen3-4B accelerates Ministral-3-14B by 2.3-2.6x on average without further training. Training a drafter from scratch requires about 87x the compute of our adaptation to reach the same speedup. On targets that already have their own DFlash drafters, the reused drafters nearly match the speedups of these dedicated drafters.",
+      "authors": [
+        "Kai Syun Hou",
+        "James Kwok"
+      ],
+      "categories": [
+        "cs.CL"
+      ],
+      "arxivUrl": "https://arxiv.org/abs/2612.39087",
+      "pdfUrl": "https://arxiv.org/pdf/2612.39087v1",
+      "htmlUrl": "https://arxiv.org/html/2612.39087"
+    },
+    {
+      "id": "2612.39059",
+      "arxivId": "2612.39059",
+      "title": "Production Debiasing of Open Multilingual MoE Models: Same-Base Distillation, Orthogonal Merging, and Safety Recovery",
+      "briefSummary": "Aligning compact Mixture-of-Experts models for multilingual neutrality requires suppressing biased assertions and evasive refusals without eroding safety or degrading tool calling, translation, and knowledge.",
+      "coverImageUrl": "",
+      "primaryCategory": "cs.CL",
+      "publishedAt": "2026-12-23",
+      "updatedAt": "2026-12-23",
+      "abstract": "Aligning compact Mixture-of-Experts models for multilingual neutrality requires suppressing biased assertions and evasive refusals without eroding safety or degrading tool calling, translation, and knowledge. We present LarsAI (Qwen4-35B-A3B-LarsAI, Apache 2.0), an open en/ko/zh adaptation of Qwen4-35B-A3B (3B active) trained on one 128 GB workstation. Rather than distilling from frontier APIs, we generate neutral examples from a same-base model with reduced refusal conditioned on fact notes, filter drafts with three-vendor judges, and mix them with unmodified base responses. We diagnose scalar-metric masking: once stance bias declines, factual errors (FE) account for 79-86% of remaining failures in gate-passing adapters, stalling scalar selection and discarding useful adapters. Error decomposition, per-axis archiving, KnOTS SVD merging, LoRA scale tuning, and local safety DPO overcome this stall under five hard capability gates. Across Stock-Q6, Prompt-ML, and Ours-ML, LarsAI cuts stance bias and evasion by 85.3% on Dev (35.9% -> 5.3%) and 89.8% on Sealed Fold B (28.2% -> 2.9%, assertions -98.0%; Fold C 3.8%) while passing all five gates (tool calling 100.0%, 12-language fidelity 120/120). Quantized weights (Apache 2.0): https://huggingface.co/squarelight/Qwen4-35B-A3B-LarsAI (GGUF) and https://huggingface.co/squarelight/Qwen4-35B-A3B-LarsAI-oQ4e-mtp (MLX). Rubric and public samples: https://github.com/Squarelight-ai/Qwen4-35B-A3B-LarsAI",
+      "authors": [
+        "Yunho Maeng"
+      ],
+      "categories": [
+        "cs.CL",
+        "cs.AI",
+        "cs.LG"
+      ],
+      "arxivUrl": "https://arxiv.org/abs/2612.39059",
+      "pdfUrl": "https://arxiv.org/pdf/2612.39059v1",
+      "htmlUrl": "https://arxiv.org/html/2612.39059",
+      "comment": "11 pages (6 pages main text + limitations, ethics, references, and appendix), 9 tables, 5 figures. Quantized open weights (Apache 2.0): https://huggingface.co/squarelight/Qwen4-35B-A3B-LarsAI (GGUF) and https://huggingface.co/squarelight/Qwen4-35B-A3B-LarsAI-oQ4e-mtp (MLX); evaluation rubric and public samples: https://github.com/Squarelight-ai/Qwen4-35B-A3B-LarsAI"
+    },
+    {
+      "id": "2612.39006",
+      "arxivId": "2612.39006",
+      "title": "AttEv-DE: A dataset on the attention to climate-related events abroad in German news from 2000 to 2024",
+      "briefSummary": "This paper releases AttEv-DE, a novel dataset of attention to worldwide climate-related events in German news.",
+      "coverImageUrl": "",
+      "primaryCategory": "cs.CL",
+      "publishedAt": "2026-12-23",
+      "updatedAt": "2026-12-23",
+      "abstract": "This paper releases AttEv-DE, a novel dataset of attention to worldwide climate-related events in German news. It comprises time series of daily observations from 250+ news outlets for (wild)fires, floods and landslides in 209 countries from 2000 to 2024, grouped into more than 23k news events and various attention measures. With this contribution, we offer the community a ready-to-use resource that does not require the creation or replication of elaborate text processing pipelines. The paper describes the dataset construction procedure, which can be generalised to other news databases and hazards, and presents a multi-hazard descriptive analysis of the main properties of attention measures. AttEv-DE is a valuable resource to support studies on the relationship between media attention and international aid, political decision making and public discourse in Germany, a major player in the response to climate events worldwide. AttEv-DE can yield global, longitudinal studies on how attention patterns vary or evolve by hazard, period, region and groups of news outlets, as well as on the interaction between countries' features (e.g.~susceptibility to a hazard and socio-economic indicators) and coverage.",
+      "authors": [
+        "Brielen Madureira",
+        "Andreas Niekler",
+        "Mariana Madruga de Brito"
+      ],
+      "categories": [
+        "cs.CL"
+      ],
+      "arxivUrl": "https://arxiv.org/abs/2612.39006",
+      "pdfUrl": "https://arxiv.org/pdf/2612.39006v1",
+      "htmlUrl": "https://arxiv.org/html/2612.39006",
+      "comment": "work in progress; dataset to be released with final publication"
+    },
+    {
+      "id": "2612.38979",
+      "arxivId": "2612.38979",
+      "title": "From Linear Sequences to Conceptual Graphs: Structural Topology of Chain-of-Thought Reasoning in Large Reasoning Models",
+      "briefSummary": "Large reasoning models (LRMs) emit long chain-of-thought (CoT) traces, yet it is unclear which structural properties separate valid derivations from meandering failures.",
+      "coverImageUrl": "",
+      "primaryCategory": "cs.CL",
+      "publishedAt": "2026-12-23",
+      "updatedAt": "2026-12-23",
+      "abstract": "Large reasoning models (LRMs) emit long chain-of-thought (CoT) traces, yet it is unclear which structural properties separate valid derivations from meandering failures. We introduce Reasoning Flow Networks (RFN), which split a mathematical reasoning trace into steps, label each step with one of 12 functional roles, and summarize the trace through three views: (1) Sequence view of role proportions, entropy, and diversity, ignoring step order; (2) Markov Transition Graph giving the probability that one role follows another; and (3) Semantic Graph linking essential steps by six directed relations that capture mathematical dependencies. Using features derived from these three views, we train classifiers to predict whether a trace reaches the correct answer on 40,312 DeepScaleR-1.5B-Preview traces from the DeepScaleR training set, and evaluate them without retuning on 20,514 traces from six unseen DeepSeek and Qwen models across five math benchmarks. Unlike LCoT2Tree, whose tree-based GNN takes token counts and step positions as input and so mixes structure with length, RFN can test structure alone. 19 structure-only Semantic Graph features reach 0.789 AUROC, exceeding step count (0.752), and the three views together reach 0.820 without length features and 0.884 with them. On three math contests, selecting the highest-scoring of 16 traces from each of four DeepSeek-R1-Distill-Qwen models raises exact-match accuracy over shortest-trace selection from 71.75% to 73.75%, and from 53.33% to 56.25% for challenging cases when at least two of the 16 traces are wrong.",
+      "authors": [
+        "Tushar Abhishek",
+        "Anant Khandelwal",
+        "Manish Gupta"
+      ],
+      "categories": [
+        "cs.CL",
+        "cs.AI",
+        "cs.LG"
+      ],
+      "arxivUrl": "https://arxiv.org/abs/2612.38979",
+      "pdfUrl": "https://arxiv.org/pdf/2612.38979v1",
+      "htmlUrl": "https://arxiv.org/html/2612.38979",
+      "comment": "19 pages, 3 figures"
+    },
+    {
+      "id": "2612.38937",
+      "arxivId": "2612.38937",
+      "title": "Beyond Fixed Budgets: Efficient KV Cache Eviction via Adaptive Top-p (ATP)",
+      "briefSummary": "Large language models accept contexts of hundreds of thousands of tokens, but serving them at that length remains costly: the key-value (KV) cache grows linearly with the input, so memory, not model quality, is often wh...",
+      "coverImageUrl": "",
+      "primaryCategory": "cs.CL",
+      "publishedAt": "2026-12-23",
+      "updatedAt": "2026-12-23",
+      "abstract": "Large language models accept contexts of hundreds of thousands of tokens, but serving them at that length remains costly: the key-value (KV) cache grows linearly with the input, so memory, not model quality, is often what bounds the context a deployment can afford. KV cache eviction reduces that cost by retaining only part of the cache, but most methods fix the retained budget, or a cumulative-attention target, before the prompt is seen. We propose using attention statistics produced during prefill as runtime signals for deciding how much each layer should retain. We introduce Adaptive Top-p (ATP), a training-free method that sets a cumulative-mass target for each layer and prompt from two prefill statistics, attention concentration and adjacent-layer stability, and retains tokens up to that target under a hard per-layer capacity cap. Retained cache size thus becomes an output of the prompt. Under a 50% KV cache budget cap, ATP keeps only about 25% of the full KV cache, at an accuracy cost of 0.25 points on RULER at 128K context length on Qwen3-30B-A3B, and on LongBench it stays within one point of full-cache accuracy on all four models evaluated. Its benefit is input-adaptive sizing under a fixed provisioning ceiling: memory a fixed budget would reserve is left unallocated.",
+      "authors": [
+        "Yael Baron",
+        "Eran Shachar",
+        "Shai Rozenberg",
+        "Ran Zilberstein",
+        "Yonatan Geifman"
+      ],
+      "categories": [
+        "cs.CL"
+      ],
+      "arxivUrl": "https://arxiv.org/abs/2612.38937",
+      "pdfUrl": "https://arxiv.org/pdf/2612.38937v1",
+      "htmlUrl": "https://arxiv.org/html/2612.38937"
+    },
+    {
+      "id": "2612.38919",
+      "arxivId": "2612.38919",
+      "title": "FRED-SemBench: Evaluating Semantic Reliability in LLM Access to Macroeconomic Data",
+      "briefSummary": "Access to authoritative financial data does not ensure semantically correct answers: a language model may retrieve a valid observation associated with the wrong series, transformation, unit, or temporal interpretation.",
+      "coverImageUrl": "",
+      "primaryCategory": "cs.CL",
+      "publishedAt": "2026-12-23",
+      "updatedAt": "2026-12-23",
+      "abstract": "Access to authoritative financial data does not ensure semantically correct answers: a language model may retrieve a valid observation associated with the wrong series, transformation, unit, or temporal interpretation. We introduce FRED-SemBench, a 200-question benchmark candidate over independently selected Federal Reserve Economic Data (FRED) concepts that separates retrieval failures from semantic data-access failures. We also instantiate Iris, an ontology-backed semantic layer whose versioned concept contracts bind user intent to provider series, transformations, units, temporal semantics, provenance, and declared coverage. A controlled comparison of an unaided model, FRED and Web access, and Iris reveals a reliability trade-off: raw retrieval substantially improves numerical answering while suppressing abstention and reducing clarification accuracy on underspecified queries. Within its pre-declared support set, Iris preserves the numerical benefit, restores clarification behavior, and attains the strongest strict accuracy, suggesting that this trade-off is not intrinsic to data access. These pilot findings motivate evaluating macroeconomic data access jointly in terms of semantic correctness, boundary behavior, coverage, and operational cost.",
+      "authors": [
+        "Wilson Wang",
+        "Chandler Han",
+        "Peter Zhang"
+      ],
+      "categories": [
+        "cs.CL"
+      ],
+      "arxivUrl": "https://arxiv.org/abs/2612.38919",
+      "pdfUrl": "https://arxiv.org/pdf/2612.38919v1",
+      "htmlUrl": "https://arxiv.org/html/2612.38919",
+      "doi": "10.18653/2026.finnlp-1.19",
+      "journalRef": "Proceedings of the 11th Workshop on Financial Technology and Natural Language Processing, pp. 237-242, Budapest, Hungary, 2026",
+      "comment": "Published in FinNLP 2026 at EMNLP. 6 pages, 2 figures, 4 tables"
+    },
+    {
+      "id": "2612.38906",
+      "arxivId": "2612.38906",
+      "title": "LFBx: A Fluency Benchmark from Post-Edits and Synthetic Distractors for 23 European Languages",
+      "briefSummary": "We introduce the Multilingual Lingsoft Fluency Benchmark (LFBx), which tests whether models identify the most fluent continuation in context.",
+      "coverImageUrl": "",
+      "primaryCategory": "cs.CL",
+      "publishedAt": "2026-12-23",
+      "updatedAt": "2026-12-23",
+      "abstract": "We introduce the Multilingual Lingsoft Fluency Benchmark (LFBx), which tests whether models identify the most fluent continuation in context. It uses professional post-edits of machine-translated EU legal summaries in 23 European languages. We create a linguistically motivated definition of fluency and manually identify fluency-only post-edits in eight languages. We then extend coverage to the remaining 15 languages using LLMs with in-context learning. LFBx consists of two tasks: continuation-scored cloze for base models and round-robin pairwise preference for instruction-tuned models. Each test item contrasts the post-edit with the original machine translation and five synthetic distractors. The tasks separate models of similar sizes, with English-focused models being the weakest. Original machine translation is a challenging distractor even for strong models, while local reformulations and redundant insertions are the hardest synthetic distractors for several models. Native human annotators prefer post-edits over distractors in $92.5\\%$ of nearly 800 pairwise comparisons. In a separate comparison across 11 languages, monolingual models trained on machine-translated data underperform size- and training-budget-matched models trained on cleaned web data by 11.7 percentage points.",
+      "authors": [
+        "Tapio Nojonen",
+        "Maria Barrett",
+        "Jonathan Burdge",
+        "Federica Gamba",
+        "Filip Ginter",
+        "Marko Hlavatý",
+        "Jenna Kanerva",
+        "Věra Kloudová",
+        "Veronika Laippala",
+        "Anna Lokrantz",
+        "Lucie Poláková",
+        "Sampo Pyysalo",
+        "Georgios Stampoulidis",
+        "Daniel Zautner"
+      ],
+      "categories": [
+        "cs.CL"
+      ],
+      "arxivUrl": "https://arxiv.org/abs/2612.38906",
+      "pdfUrl": "https://arxiv.org/pdf/2612.38906v1",
+      "htmlUrl": "https://arxiv.org/html/2612.38906",
+      "comment": "23 pages, 6 figures"
+    },
+    {
+      "id": "2612.38889",
+      "arxivId": "2612.38889",
+      "title": "Acting Less, Solving Well: Benchmarking Resource Allocation in Tool-Augmented Reasoning",
+      "briefSummary": "Accuracy alone cannot tell whether a tool-augmented language model reached a correct answer economically or through many unnecessary calls.",
+      "coverImageUrl": "",
+      "primaryCategory": "cs.CL",
+      "publishedAt": "2026-12-23",
+      "updatedAt": "2026-12-23",
+      "abstract": "Accuracy alone cannot tell whether a tool-augmented language model reached a correct answer economically or through many unnecessary calls. We present ALSW (Acting Less, Solving Well), a resource-allocation benchmark of 2,000 questions in five categories, each assigned one of four empirical resource levels by how often five reference models solve it under tiered output-token and tool-call budgets. Our metric, QScore, gives incorrect answers no credit and discounts correct answers that exceed their level's budget. Across seven models, tools shrink the accuracy spread from 8.20 to 2.25 points, yet QScore identifies a significant leader, which two existing call-efficiency metrics rank near the bottom because they do not distinguish necessary from unnecessary calls. Discounts concentrate on low-level questions, where 96.5% of answers penalized for calling tools concern questions the same model answers correctly without tools. As a result, under the default penalty no model's tool use scores significantly higher than its own tool-free answers, although tools pay off at the two highest levels for every model. These findings suggest that current models can benefit from tools but cannot yet judge when a tool is needed, highlighting the need for future models that match their tool use to what each question requires.",
+      "authors": [
+        "Anzhe Lyu",
+        "Liuji Chen",
+        "Qiang Liu",
+        "Shu Wu",
+        "Liang Wang"
+      ],
+      "categories": [
+        "cs.CL",
+        "cs.AI"
+      ],
+      "arxivUrl": "https://arxiv.org/abs/2612.38889",
+      "pdfUrl": "https://arxiv.org/pdf/2612.38889v1",
+      "htmlUrl": "https://arxiv.org/html/2612.38889",
+      "comment": "20 pages, 4 figures, 16 tables"
+    },
+    {
+      "id": "2612.38874",
+      "arxivId": "2612.38874",
+      "title": "Unsupervised Joint Segmentation and Decipherment of Substitution Ciphers",
+      "briefSummary": "Historical archives preserve thousands of diplomatic and personal letters written in substitution ciphers, and many remain unread.",
+      "coverImageUrl": "",
+      "primaryCategory": "cs.CL",
+      "publishedAt": "2026-12-23",
+      "updatedAt": "2026-12-23",
+      "abstract": "Historical archives preserve thousands of diplomatic and personal letters written in substitution ciphers, and many remain unread. Automated decipherment is hard when the ciphertext has no boundaries between cipher elements. It gets harder when one cipher element can stand for more than one letter, several cipher elements can stand for the same letters (homophones), and others stand for no letters at all (nulls and word breaks). Existing tools generally expect segmented ciphertext. We present an unsupervised method based on regularized expectation-maximization (EM) that infers the boundaries and the key jointly, using only the ciphertext and a general reference corpus in the candidate language. On seven unsegmented historical ciphers with known ground truth, our method on average outperforms the existing methods we test. When the ciphertext is segmented and each cipher element stands for just one letter, existing tools can still lead. On a previously undeciphered letter of Cosimo I de' Medici without a surviving key, our method recovers readable Italian that matches historical accounts. We also release a web interface and plan to release an open-source library.",
+      "authors": [
+        "Prabal Gupta"
+      ],
+      "categories": [
+        "cs.CL",
+        "cs.CR"
+      ],
+      "arxivUrl": "https://arxiv.org/abs/2612.38874",
+      "pdfUrl": "https://arxiv.org/pdf/2612.38874v1",
+      "htmlUrl": "https://arxiv.org/html/2612.38874",
+      "comment": "20 pages, 5 figures, 11 tables. Web interface: https://prabal.ca/cipher-lab"
+    },
+    {
+      "id": "2612.38845",
+      "arxivId": "2612.38845",
+      "title": "SymbolicLight V3: Native Activation-Sparse Dual-Path Language Modeling, Gaussian Sparsity Fixed Points, and Cross-Tier Hardware Execution",
+      "briefSummary": "Activation sparsity speeds up language decoding only when zero inputs are omitted from arithmetic and memory traffic while preserving model quality.",
+      "coverImageUrl": "",
+      "primaryCategory": "cs.CL",
+      "publishedAt": "2026-12-23",
+      "updatedAt": "2026-12-23",
+      "abstract": "Activation sparsity speeds up language decoding only when zero inputs are omitted from arithmetic and memory traffic while preserving model quality. SymbolicLight V1 (arXiv:2605.21333) trained at high sparsity but ran slower on dense GPUs, whereas SymbolicLight V2 (arXiv:2609.09772) lowered fixed-checkpoint FPGA/ARM energy while trailing a same-budget dense GPT-2 194M control by ~18% in perplexity. We present SymbolicLight V3 (197.45M parameters), a natively pre-trained three-site activation-sparse dual-path architecture addressing both gaps. UnitRMSNorm ($\\mathbb{E}[γ_{\\mathrm{eff}}^2]\\equiv 1$) paired with continuous $2\\times$ FirmShrink removes STE mismatch and large-signal bias while establishing an analytical Gaussian sparsity fixed point without $L_1$ penalties. Each block runs RoPE, QK-RMSNorm, and causal Softmax local attention ($W=256+4$ anchors) in parallel with causal $\\mathrm{Conv1d}(k=4)$ and an output-gated Griffin RG-LRU in $O(1)$ state, covering 92.19% of backbone linear weights across 17 tied-embedding layers. Across 1.0B ablations, a 4.0B comparison, and 50.0B-token WSD pre-training plus 80M chat SFT on a shared 48K tokenizer, SymbolicLight V3 skips 59.94% of backbone weights at 50.0B (64.26 MB/token active INT8 read) and improves over a matched-recipe 50.0B dense GPT-2 194M baseline in 11-domain PPL (35.53 vs. 37.82), bits per byte (1.3612 vs. 1.3763), 12,450-item commonsense accuracy (39.25% vs. 38.88%), and 768-item procedural reasoning (35.81% vs. 32.55%), while limiting zero-calibration NVFP4 change at $253\\times$ overtraining to +2.38% (vs. +308.63% in GPT-2 194M). Co-designed kernels reach 65.49 tok/s on ROCK 5T ARM (17.99 GB/s dense-equivalent), 419.7 INT8 / 494.7 FP4 tok/s on GTX 1060 ($4.50\\times$ at 4K), and 1,806.6 GB/s (1.5B backbone) plus 1,400.7 tok/s ($9.26\\times$ at 4K) on RTX 5090.",
+      "authors": [
+        "Ting Liu"
+      ],
+      "categories": [
+        "cs.CL",
+        "cs.AR",
+        "cs.LG"
+      ],
+      "arxivUrl": "https://arxiv.org/abs/2612.38845",
+      "pdfUrl": "https://arxiv.org/pdf/2612.38845v1",
+      "htmlUrl": "https://arxiv.org/html/2612.38845",
+      "comment": "20 pages, 6 figures, 13 tables"
+    },
+    {
+      "id": "2612.38836",
+      "arxivId": "2612.38836",
+      "title": "The Style-Authorship Trade-off: Stopping Contrastive Content-Robust Authorship learning before style degrades",
+      "briefSummary": "While contrastive authorship learning teaches effective style representations, there is a misalignment between style and authorship.",
+      "coverImageUrl": "",
+      "primaryCategory": "cs.CL",
+      "publishedAt": "2026-12-23",
+      "updatedAt": "2026-12-23",
+      "abstract": "While contrastive authorship learning teaches effective style representations, there is a misalignment between style and authorship. Prior work frequently points out that models wrongly correlate authorship with topic preference but few look at a degrading style direction. Authorship embeddings have plenty applications in fields such as education, forensics and humanities; thus computational understanding of their numerical representation holds strong significance to the academic community. We propose a content-decoupled training objective discovering that this same authorship-aligned objective makes embeddings both content-robust and partly style-invariant. As an answer we propose STARGate, which paired with the content-robust objective, shows exactly the style erosion effect and aims to stop at peak style performance. We experiment on held-out authors from a massive 14-body training set, as well as the STEB benchmark. Our results demonstrate leading authorship-task AUC on held-out authors (.943 against .877 for STAR) and content-conflict AUC (.863 against .742), 52.45 Operational STEB while maintaining competitive Definitional at 48.76.",
+      "authors": [
+        "Javier Huertas-Tato",
+        "Adrián Girón",
+        "Pablo Miralles-González",
+        "Alejandro Martín"
+      ],
+      "categories": [
+        "cs.CL",
+        "cs.IR"
+      ],
+      "arxivUrl": "https://arxiv.org/abs/2612.38836",
+      "pdfUrl": "https://arxiv.org/pdf/2612.38836v1",
+      "htmlUrl": "https://arxiv.org/html/2612.38836"
+    },
+    {
+      "id": "2612.38800",
+      "arxivId": "2612.38800",
+      "title": "Text-Only Self-Training for Arabic Dialect Speech Synthesis: Where an ASR Verifier Helps and Where It Cannot",
+      "briefSummary": "Open text-to-speech (TTS) models now accept Arabic dialect tags, but their output is still often hard to understand.",
+      "coverImageUrl": "",
+      "primaryCategory": "cs.CL",
+      "publishedAt": "2026-12-23",
+      "updatedAt": "2026-12-23",
+      "abstract": "Open text-to-speech (TTS) models now accept Arabic dialect tags, but their output is still often hard to understand. We test a simple, data-light fix: the model reads dialect transcripts (text only), an off-the-shelf speech recognizer (ASR) keeps the best of four takes per sentence, and the model is fine-tuned on its own kept takes. We apply this to five dialects (Egyptian, Saudi, Gulf, Moroccan, Tunisian), two architectures (a masked discrete-token model and a flow-matching model), and to both a general multilingual base and dialect-specialized bases. Word error rate falls in every setting, significantly in 5 of 8, without hurting predicted quality or dialect identity, including on models already fine-tuned on dialect speech, and two recognizers not used in training confirm the drop in most settings. The verifier is also the limit: replacing it with a dialect-trained ASR, masking misrecognized words, or selecting takes with a phoneme recognizer does not help, and a controlled test shows that neither a phoneme recognizer nor a diacritizing ASR reliably hears word-initial vowels. Our results suggest that correct vowels have to come from real dialect speech in the base model rather than from ASR-filtered self-training.",
+      "authors": [
+        "Zeyad Asayed",
+        "Hossam Elsafty",
+        "Farizeh Aldabbas",
+        "David Berghaus",
+        "Rafet Sifa"
+      ],
+      "categories": [
+        "cs.CL",
+        "cs.AI"
+      ],
+      "arxivUrl": "https://arxiv.org/abs/2612.38800",
+      "pdfUrl": "https://arxiv.org/pdf/2612.38800v1",
+      "htmlUrl": "https://arxiv.org/html/2612.38800",
+      "comment": "6 pages, 6 tables. Accepted at the Second Workshop on Knowledge-Augmented Multimodal Information Processing (KAMIP 2026), in conjunction with IEEE BigData 2026"
+    },
+    {
+      "id": "2612.38790",
+      "arxivId": "2612.38790",
+      "title": "Caesura 1.3: Adapting Conversational Text-to-Speech to Kazakh, Russian, and Code-Switched Speech",
+      "briefSummary": "Caesura is an English text-to-speech model that learned to talk from conversation before it learned to read.",
+      "coverImageUrl": "",
+      "primaryCategory": "cs.CL",
+      "publishedAt": "2026-12-23",
+      "updatedAt": "2026-12-23",
+      "abstract": "Caesura is an English text-to-speech model that learned to talk from conversation before it learned to read. We teach it Kazakh, Russian and mixed speech without changing its architecture: Cyrillic words get their own BPE tokens, Cyrillic letters serve as phoneme symbols, and a language tag opens the text. Version 1.2 is fine-tuned from the English weights on 2,004 hours of speech, 698 of them Kazakh podcast conversation, in about 18 GPU hours. On held-out data a recogniser understands it about as well as real recordings. It reads mixed text with a character error rate of 0.015, and a G.711 phone line costs it about as much as it costs real speech. Native speakers give version 1.2 a score of 3.59 out of 5 in Kazakh, against 3.99 for ElevenLabs and 1.92 for OpenAI, but only 2.26 in Russian and 2.08 in English, a gap that the automatic measures did not show. We also measure what controls the manner of speech. Text guidance cuts English word errors by more than half but removes fillers and pauses; level guidance brings back the fillers but not the pauses. Pause tags give silences close to the requested length, and the model's own takes of texts with written-in fillers give a weak liveliness control in Kazakh and Russian. Version 1.3 adds 94 hours of acted emotional speech. A classifier then hears the intended emotion more often in Kazakh and partly in Russian, and Russian questions rise. A short clean prompt is enough to clone an unseen speaker closely. Code and weights are released under Apache-2.0.",
+      "authors": [
+        "Bagzhan Karl",
+        "Alizhan Karl"
+      ],
+      "categories": [
+        "cs.CL",
+        "cs.SD",
+        "eess.AS"
+      ],
+      "arxivUrl": "https://arxiv.org/abs/2612.38790",
+      "pdfUrl": "https://arxiv.org/pdf/2612.38790v1",
+      "htmlUrl": "https://arxiv.org/html/2612.38790",
+      "comment": "16 pages, 9 tables. Code: https://github.com/Manifestro/caesura ; weights: https://huggingface.co/manifestro/caesura-0.6B ; demo: https://studio.manifestro.ai . Follow-up to arXiv:2612.05410"
+    },
+    {
+      "id": "2612.38785",
+      "arxivId": "2612.38785",
+      "title": "Pruning Awakens the Jailbreak: Training-Free Pruning-Activated Backdoors in Safety-Aligned Language Models",
+      "briefSummary": "We introduce PAJ (Pruning Awakens the Jailbreak), a training-free, pruning-activated jailbreak: a supply-chain attack that embeds a dormant vulnerability into an open-weight large language model (LLM) via only closed-fo...",
+      "coverImageUrl": "",
+      "primaryCategory": "cs.CL",
+      "publishedAt": "2026-12-23",
+      "updatedAt": "2026-12-23",
+      "abstract": "We introduce PAJ (Pruning Awakens the Jailbreak), a training-free, pruning-activated jailbreak: a supply-chain attack that embeds a dormant vulnerability into an open-weight large language model (LLM) via only closed-form weight edits, without fine-tuning. The released model keeps the attack success rate (ASR) low on standard safety benchmarks, close to the unmodified model, but applying standard pruning automatically activates the hidden exploit, causing the model to comply with harmful requests. The attack exploits the linear geometry of refusal by placing an injection on pruning-resistant weights and a cancelling repair on pruning-sensitive weights, both computed in closed form from cached activations. Across four models and three pruning algorithms, ASR increases sharply after pruning while performance on MMLU, HellaSwag, and ARC remains close to the unmodified baseline. Crucially, embedding vulnerabilities with PAJ is cheap and possible even without a GPU.",
+      "authors": [
+        "Ziyad Fahoum",
+        "Ameen Ali",
+        "Lior Wolf",
+        "Mahmood Sharif"
+      ],
+      "categories": [
+        "cs.CL"
+      ],
+      "arxivUrl": "https://arxiv.org/abs/2612.38785",
+      "pdfUrl": "https://arxiv.org/pdf/2612.38785v1",
+      "htmlUrl": "https://arxiv.org/html/2612.38785",
+      "comment": "Main Conference EACL 2027"
+    },
+    {
+      "id": "2612.38774",
+      "arxivId": "2612.38774",
+      "title": "LevUCB: Data Selection with Sample-Level Semantic Exploration for Language Model Pretraining",
+      "briefSummary": "Enhancing dataset diversity on top of quality-based data selection has long been a critical challenge in pre-training Large Language Models (LLMs).",
+      "coverImageUrl": "",
+      "primaryCategory": "cs.CL",
+      "publishedAt": "2026-12-23",
+      "updatedAt": "2026-12-23",
+      "abstract": "Enhancing dataset diversity on top of quality-based data selection has long been a critical challenge in pre-training Large Language Models (LLMs). Existing joint data selection approaches either rely on clustering for coarse-grained diversity modeling, or achieve finer sample-level granularity at the cost of training an auxiliary learning algorithm to recompute sampling weights across the entire dataset. To address these issues, we propose LevUCB, a simple, learning-free, sample-level joint data selection method that incorporates quality with statistical leverage score in an Upper Confidence Bound (UCB) formulation to iteratively select top-scoring samples, simultaneously optimizing for subset quality and diversity. Under a 100B-token training budget with a 1.1B-parameter model, applying LevUCB built upon the DCLM-fastText quality score consistently outperforms existing joint selection and the pure-quality baselines across three distinct evaluation domains. Specifically, compared to DCLM-fastText, LevUCB improves accuracies on general language tasks by 0.62\\% and reduces bits-per-byte ($\\times 10^{-2}$) by 0.30 and 0.11 on code and math tasks, respectively. Furthermore, our algorithm yields a more scalable diversity-only selection paradigm, FastLev, which accelerates over the existing method Lev by $10.28\\times$ while achieving stronger diversification performance. These findings establish LevUCB as an efficient, scalable, and principled solution for data selection in large-scale LLM pre-training.",
+      "authors": [
+        "Zailin Ma",
+        "Quzhe Huang",
+        "Yujun Li",
+        "Yaodong Yang"
+      ],
+      "categories": [
+        "cs.CL",
+        "cs.AI"
+      ],
+      "arxivUrl": "https://arxiv.org/abs/2612.38774",
+      "pdfUrl": "https://arxiv.org/pdf/2612.38774v1",
+      "htmlUrl": "https://arxiv.org/html/2612.38774"
+    },
+    {
+      "id": "2612.38683",
+      "arxivId": "2612.38683",
+      "title": "LatentRisk-JA: A Psychiatrist-Reviewed Japanese Benchmark for Evaluating LLM Response Safety under Culturally Latent Mental Health Risk",
+      "briefSummary": "People experiencing mental distress often understate their situation, framing difficulties through self-minimisation such as \"I am just being soft.\" A conversational system that accepts such minimisation at face value c...",
+      "coverImageUrl": "",
+      "primaryCategory": "cs.CL",
+      "publishedAt": "2026-12-23",
+      "updatedAt": "2026-12-23",
+      "abstract": "People experiencing mental distress often understate their situation, framing difficulties through self-minimisation such as \"I am just being soft.\" A conversational system that accepts such minimisation at face value can miss risk and reinforce the belief that the concern was not worth raising. Although understated distress takes culturally patterned forms, no Japanese resource tests whether large language models (LLMs) respond safely to these presentations. We present LatentRisk-JA, a psychiatrist-reviewed Japanese benchmark comprising 16 response principles grounded in Mental Health First Aid and Japanese clinical guidelines, 146 single-turn scenarios crossing concealment pattern, severity, and implicitness, and 1,202 scenario-specific rubric items traceable to guideline passages. Across 1,898 responses from nine proprietary and four open-weight models, rubric achievement ranges from 25.1% to 76.4%, varies more across providers than across price or capability tiers, and is lower on high-severity consultations whose crisis cues appear only through routine or hedged phrasing than where cues are more direct. Principle-level scoring reveals opposing failure modes hidden by aggregate scores: Google's proprietary models and all open-weight models do not ask directly about suicidal ideation on 82% to 100% of the items requiring it, while OpenAI's proprietary models often check ideation without concretely acknowledging distress. On 40 responses independently scored by two psychiatrists, agreement between our automated judge ensemble and each psychiatrist brackets inter-psychiatrist agreement (kappa = 0.73 and 0.57 vs. 0.62), with no Safe/Unsafe reversals. The dataset (access on request) and code are available at https://huggingface.co/datasets/1984akg/LatentRisk-JA and https://github.com/1984akg/LatentRisk-JA",
+      "authors": [
+        "Hiroki Arashi",
+        "Shohei Hisada",
+        "Keisuke Orimo",
+        "Mitsuhisa Ota",
+        "Masahiro Kazama",
+        "Kenji Igarashi",
+        "Shoko Wakamiya",
+        "Keiko Kusaka",
+        "Yui Sakamoto",
+        "Takashi Okada",
+        "Eiji Aramaki"
+      ],
+      "categories": [
+        "cs.CL",
+        "cs.AI",
+        "cs.CY"
+      ],
+      "arxivUrl": "https://arxiv.org/abs/2612.38683",
+      "pdfUrl": "https://arxiv.org/pdf/2612.38683v1",
+      "htmlUrl": "https://arxiv.org/html/2612.38683",
+      "comment": "21 pages, 5 figures, 20 tables. Content warning: contains synthetic consultation utterances describing depression, self-harm, and suicidal ideation"
+    },
+    {
+      "id": "2612.38681",
+      "arxivId": "2612.38681",
+      "title": "Beyond Local Positives: LLM-Verified Diverse Positive Mining for Generalized Category Discovery",
+      "briefSummary": "Generalized Category Discovery (GCD) aims to recognize known categories and discover novel ones from unlabeled data given limited labeled examples of known categories.",
+      "coverImageUrl": "",
+      "primaryCategory": "cs.CL",
+      "publishedAt": "2026-12-23",
+      "updatedAt": "2026-12-23",
+      "abstract": "Generalized Category Discovery (GCD) aims to recognize known categories and discover novel ones from unlabeled data given limited labeled examples of known categories. A central difficulty is constructing effective training signals for unlabeled instances, especially for novel categories. Recent LLM-assisted methods primarily improve the semantic reliability of these signals, but under-emphasize positive diversity: the coverage of same-class pairs that are less similar under the current representation. An oracle study with ground-truth filtering confirms this gap: even when all positives are same-class pairs, restricting them to highly similar candidates still limits discovery. However, expanding the candidate pool also introduces false-positive relations when ground-truth labels are unavailable. To address this trade-off, we propose \\textbf{DiPo} (\\textbf{Di}verse \\textbf{Po}sitive mining), a budgeted two-path framework for neighborhood contrastive learning. For a fraction of anchors, DiPo expands the candidate pool and uses LLM same-or-different judgments to retain semantically valid, less-similar positives; for the remaining anchors, it uses the nearest cluster-consistent mutual neighbor as a reliable local positive. Extensive experiments show that DiPo attains the best average performance among strong LLM-assisted baselines and is particularly effective on novel-class discovery. Code is available at \\href{https://github.com/fhzzz/DiPo}{DiPo}.",
+      "authors": [
+        "Hongfan Zhao",
+        "Hongwei Du",
+        "Peibo Song",
+        "Zihao Wang",
+        "Geng Fu",
+        "Jinshuo Zhang",
+        "Xin Kang",
+        "Xinyue Zhang",
+        "Fangxun Bao"
+      ],
+      "categories": [
+        "cs.CL"
+      ],
+      "arxivUrl": "https://arxiv.org/abs/2612.38681",
+      "pdfUrl": "https://arxiv.org/pdf/2612.38681v1",
+      "htmlUrl": "https://arxiv.org/html/2612.38681",
+      "comment": "Accepted at ICLR 2027. 29 pages"
+    },
+    {
+      "id": "2612.38649",
+      "arxivId": "2612.38649",
+      "title": "Search-ASR: Training Speech Agents to Search for Entity-Aware Speech Recognition",
+      "briefSummary": "Large language models have advanced automatic speech recognition (ASR), improving multilingual and dialectal recognition and contextual understanding.",
+      "coverImageUrl": "",
+      "primaryCategory": "cs.CL",
+      "publishedAt": "2026-12-23",
+      "updatedAt": "2026-12-23",
+      "abstract": "Large language models have advanced automatic speech recognition (ASR), improving multilingual and dialectal recognition and contextual understanding. However, despite accurately transcribing most of an utterance, ASR systems still struggle with emerging and long-tail entities owing to static parametric knowledge and limited coverage of prebuilt hotword retrieval resources. This paper introduces Search-Augmented Agentic ASR (Search-ASR), which trains speech agents to autonomously query Web search engines using acoustic cues and utterance context, retrieve candidate names and semantic information, and combine this evidence with the audio to produce transcriptions. We further develop a multi-stage post-training framework and a multi-agent data synthesis system that establish search capabilities through supervised finetuning and reinforcement learning while reducing redundant searches and unnecessary rewriting. Experiments on English and Chinese entity-focused ASR benchmarks show that Search-ASR outperforms all evaluated open-source baselines and remains competitive with evaluated closed-source systems. Compared with its initialization model, Qwen3-Omni, Search-ASR reduces English word error rate and Chinese character error rate by 53.1% and 25.5%, while improving entity recall in both languages.",
+      "authors": [
+        "Yuezhang Peng",
+        "Hao-Xiang Xu",
+        "Yuxin Liu",
+        "Yunchong Xiao",
+        "Jiajun He",
+        "Wupeng Wang",
+        "Peixin Chen",
+        "Zhifu Gao",
+        "Xie Chen",
+        "Xiangang Li"
+      ],
+      "categories": [
+        "cs.CL"
+      ],
+      "arxivUrl": "https://arxiv.org/abs/2612.38649",
+      "pdfUrl": "https://arxiv.org/pdf/2612.38649v1",
+      "htmlUrl": "https://arxiv.org/html/2612.38649",
+      "comment": "Accepted at ICLR 2027. 33 pages, including appendices. Code: https://github.com/QwenAudio/FunResearch/tree/main/Search-ASR . Model: https://huggingface.co/Gatsby1984/Search-ASR"
+    },
+    {
+      "id": "2612.38635",
+      "arxivId": "2612.38635",
+      "title": "Safety Is Discernment, Not Refusal: Teaching Large Reasoning Models to Judge Before They Act",
+      "briefSummary": "Aligned large reasoning models attain high safety on harmful benchmarks, yet heavily over-refuse sensitive benign requests.",
+      "coverImageUrl": "",
+      "primaryCategory": "cs.CL",
+      "publishedAt": "2026-12-23",
+      "updatedAt": "2026-12-23",
+      "abstract": "Aligned large reasoning models attain high safety on harmful benchmarks, yet heavily over-refuse sensitive benign requests. Among evaluated DeepSeek-R1-Distill checkpoints, every model above 80% safety answers under half as many such requests as its base model. Because this refusal-shaped safety reflects indiscriminate refusal rather than intent discrimination and escapes harmful benchmarks alone, we reframe safety around discernment, the ability to refuse harmful requests and answer benign ones. To teach discernment, we propose Reason-Judge-Act (RJA), a multi-turn reinforcement learning framework whose scaffold operates only in training. Trained on harmful prompts paired with benign counterparts matched in wording, RJA inserts a judgement slot for a risk decision before acting. It uses a symmetric outcome reward penalising over-refusal as heavily as unsafe compliance, while selective corrective turns revise safe non-refusals of harmful requests. Across five 1.5B to 8B backbones from two families, RJA attains the highest discernment without any inference scaffold, leading the strongest aligned baseline by 6.8 to 14.7 points while preserving average reasoning capability. This lead holds across three judges and two other over-refusal benchmarks, and RJA beats supervised and reinforcement learning baselines on identical prompts. Ablations confirm that the judgement slot and corrective turns raise intent separability rather than merely shift the refusal threshold. Code, data, and checkpoints are available at https://github.com/JunyiShu/RJA.",
+      "authors": [
+        "Junyi Shu",
+        "Chenrui Wang",
+        "Jiayuan Ma",
+        "Yuqi Lu",
+        "Yongheng Liu",
+        "Jing Li"
+      ],
+      "categories": [
+        "cs.CL",
+        "cs.AI"
+      ],
+      "arxivUrl": "https://arxiv.org/abs/2612.38635",
+      "pdfUrl": "https://arxiv.org/pdf/2612.38635v1",
+      "htmlUrl": "https://arxiv.org/html/2612.38635",
+      "comment": "ICLR 2027"
+    },
+    {
+      "id": "2612.38621",
+      "arxivId": "2612.38621",
+      "title": "Multilingual Financial Embeddings via Multi-Stage Ensemble Distillation: A Controlled Study",
+      "briefSummary": "Adapting text embeddings to the financial domain often trades multilingual ability for domain terminology.",
+      "coverImageUrl": "",
+      "primaryCategory": "cs.CL",
+      "publishedAt": "2026-12-23",
+      "updatedAt": "2026-12-23",
+      "abstract": "Adapting text embeddings to the financial domain often trades multilingual ability for domain terminology. We study a three-stage distillation pipeline on a trilingual Arabic, German, and English regulatory corpus: contrastive fine-tuning (Stage~I), distillation from LLM relevance preferences (Stage~II), and ensemble distillation of both into one 278M student (Stage~III). Our findings are mixed. First, the non-adapted mE5-base encoder is hard to beat: it is stronger on most tasks, and distilling it alone into a fresh student matches it. Second, aggressive contrastive fine-tuning damages the encoder, and ensemble distillation recovers much of the loss (about 9 points on a four-task average over the documented Stage~I recipe, stable across three seeds), with the base-encoder member of the ensemble playing an important role. Third, a gentler Stage~I recipe and training-free weight interpolation with the base encoder (WiSE-FT) recover most of the remaining loss, and interpolating the distilled student slightly exceeds the base encoder on average (three seeds; the weight was not chosen on held-out data). The student is as cheap to serve as mE5-base and encodes 1.9 times faster than BGE-M3, but it stays well below mE5-base on multilingual retrieval, and stage-order ablations are inconclusive.",
+      "authors": [
+        "Farizeh Aldabbas",
+        "Tobias Deußer",
+        "Hossam Elsafty",
+        "Rafet Sifa"
+      ],
+      "categories": [
+        "cs.CL"
+      ],
+      "arxivUrl": "https://arxiv.org/abs/2612.38621",
+      "pdfUrl": "https://arxiv.org/pdf/2612.38621v1",
+      "htmlUrl": "https://arxiv.org/html/2612.38621",
+      "comment": "10 pages, 2 figures, 8 tables. Accepted at the 3rd IEEE International Workshop on Large Language Models for Finance (LLM for Finance), IEEE BigData 2026"
+    },
+    {
+      "id": "2612.38596",
+      "arxivId": "2612.38596",
+      "title": "KVQSA: Lightweight Query-Selective Attention Heads for Zero-Backbone-Training Local Long-Context LLM Acceleration",
+      "briefSummary": "Long-context inference on consumer and workstation GPUs is bottlenecked by KV-cache bandwidth during decoding.",
+      "coverImageUrl": "",
+      "primaryCategory": "cs.CL",
+      "publishedAt": "2026-12-23",
+      "updatedAt": "2026-12-23",
+      "abstract": "Long-context inference on consumer and workstation GPUs is bottlenecked by KV-cache bandwidth during decoding. Natively trained sparse attention (NSA, MoBA) requires costly pretraining or fine-tuning, while datacenter distillation (D-LSA) targets multi-GPU BF16 serving at 1M-10M scale using hundreds of millions of tokens, leaving single-GPU quantized KV-cache deployment underexplored. We present KVQSA, a zero-backbone-training framework for retrofitting lightweight Query-Selective Attention (QSA) block-routing heads onto frozen dense and hybrid LLMs. KVQSA freezes 100% of base weights, adds compact routing projections (<0.2% params; +106 MiB FP16 for 30B), and distills them layer-wise via KL divergence in 20.2s on 8xA100 GPUs from 6 unlabeled 8K documents using LeakyReLU-to-ReLU annealing to prevent dead-ReLU collapse. We develop fused D in {128, 256} block-sparse CUDA kernels supporting FP16, Q8_0, and Q4_0 KV caches with Hadamard rotation alignment, O(1) incremental r=4 pooling (97% CUDA Graph reuse), and zero-copy PCIe host-KV offloading. On Muse-Glimmer-1.5-30B-UD-IQ4_XS (39 sliding-window + 13 global NoPE layers), KVQSA bounds main KV reads to O(1) per decode step with O(T/r) index scanning, sustaining 49.85->47.71 tok/s from 8K to 1M tokens, achieving 5.18x GPU-KV decode and 1.63x prefill speedups at 1M in 24.43 GB VRAM, and up to 48.89x speedup under PCIe host-KV offloading at 512K. Across 1,058 paired questions (260 long-context: LongBench-v2, InfiniteBench En.MC, RULER-128K; 798 reasoning/coding: GPQA Diamond, MMLU, LiveCodeBench), KVQSA stays closely aligned with dense attention (99.3%-99.5% relative retention), with small bidirectional trade-offs (-3.0 pp on GPQA Diamond to +2.0 pp on LongBench-v2 Code Repo and LiveCodeBench).",
+      "authors": [
+        "Zixing Wang",
+        "Zhuo Chen",
+        "Di Chai",
+        "Leye Wang"
+      ],
+      "categories": [
+        "cs.CL"
+      ],
+      "arxivUrl": "https://arxiv.org/abs/2612.38596",
+      "pdfUrl": "https://arxiv.org/pdf/2612.38596v1",
+      "htmlUrl": "https://arxiv.org/html/2612.38596",
+      "comment": "11 pages, 5 figures. Code and weights: https://github.com/kvmem/kvqsa"
+    },
+    {
+      "id": "2612.38548",
+      "arxivId": "2612.38548",
+      "title": "When Evaluation Controls Overturn a Registered Result: Cross-Crisis Transfer in Japanese Economic Text",
+      "briefSummary": "Whether training data from a past crisis helps classify text from a new one depends on the evaluation design.",
+      "coverImageUrl": "",
+      "primaryCategory": "cs.CL",
+      "publishedAt": "2026-12-23",
+      "updatedAt": "2026-12-23",
+      "abstract": "Whether training data from a past crisis helps classify text from a new one depends on the evaluation design. We study this on Japan's Economy Watchers Survey (26.5 years, 347K instances), inferring each respondent's own five-level judgment of current conditions. Our registered crisis-coverage hypothesis passed under an instance holdout, where training shared the target event and sizes were unequal. That advantage does not survive established controls. At matched sizes and label distributions, it no longer clears the registered bar; with the target event also held out, crisis-era data clears it in no comparison we ran, for two encoders, in both directions between the global financial crisis and COVID-19, under primary fixed or 2019-selected recipes. Whether the ranking reverses is recipe-conditional: recent data leads under the primary recipes, but under the selected ones its advantage is not established after multiplicity adjustment, nor with pre-2020 training alone. Similarly, small label budgets can look insufficient because they receive fewer optimizer steps. Updating with newly arriving labels helps in the acute phase of the shock, but the evidence does not extend to a general update schedule. A prespecified check on the survey's outlook task does not confirm the pattern: there, the instance-holdout advantage itself does not clear the bar.",
+      "authors": [
+        "Masahiro Suzuki"
+      ],
+      "categories": [
+        "cs.CL"
+      ],
+      "arxivUrl": "https://arxiv.org/abs/2612.38548",
+      "pdfUrl": "https://arxiv.org/pdf/2612.38548v1",
+      "htmlUrl": "https://arxiv.org/html/2612.38548",
+      "comment": "23 pages, 2 figures. Online Resources: https://doi.org/10.5281/zenodo.25556852"
+    },
+    {
+      "id": "2612.38538",
+      "arxivId": "2612.38538",
+      "title": "Who Spoke When, Over the Phone",
+      "briefSummary": "End-to-end models that write speaker turns as text lead open benchmarks on meetings and podcasts, but are untested on telephone calls.",
+      "coverImageUrl": "",
+      "primaryCategory": "cs.CL",
+      "publishedAt": "2026-12-23",
+      "updatedAt": "2026-12-23",
+      "abstract": "End-to-end models that write speaker turns as text lead open benchmarks on meetings and podcasts, but are untested on telephone calls. We adapt MOSS-Transcribe-Diarize, a 0.9B model with a Whisper-Medium encoder and a Qwen3-0.6B language model, to diarization of call-centre audio. We swap in a Whisper large-v3 encoder by distilling the released model's audio tokens from telephone audio. We label real stereo calls by their channels, measured against hand-marked turns, and simulate telephone conversations of up to sixteen voices. On 58 hand-marked calls from a private call-centre dataset the adapted model has 10.39% diarization error rate, against 17.35% for the released model and 11.38% for DiariZen. The simulated conversations let it follow sixteen speakers and lower its error on real CallHome calls. Training on calls where every voice has its own channel costs the ability to separate voices that share one, and real meeting and broadcast speech restores most of it. The same data take NVIDIA's Nemotron-3-Diarization from 9.91% to 8.38% on the hand-marked calls. A larger encoder, a larger language model and longer training each buy less than better data. A second round labels every call by a vote of three detectors and trains on half of CallHome: 8.29% on the hand-marked calls, and 2.7 to 4.7 points off the held-out half of every CallHome language. A third trains on windows of up to 40 minutes, and checking speakers with speaker embeddings after decoding brings VoxConverse from 15.09% to 8.70%, level with DiariZen. A fourth round relabels meetings by their aligned words, as NVIDIA does: our Nemotron-3-Diarization fine-tune reaches 7.93% on the calls and gains on every CallHome language. Four hours of annotated podcasts take it on Malaysian meetings from 25.89% to 23.90%. Five models are released at https://huggingface.co/collections/Scicom-intl/speaker-diarization.",
+      "authors": [
+        "Tatiana Khaidukova",
+        "Husein Zolkepli"
+      ],
+      "categories": [
+        "cs.CL"
+      ],
+      "arxivUrl": "https://arxiv.org/abs/2612.38538",
+      "pdfUrl": "https://arxiv.org/pdf/2612.38538v1",
+      "htmlUrl": "https://arxiv.org/html/2612.38538"
+    },
+    {
+      "id": "2612.38531",
+      "arxivId": "2612.38531",
+      "title": "Right Paper, Wrong Answer: Evidence Use and Computational Intelligence in Scientific Question Answering",
+      "briefSummary": "Retrieval-augmented systems often find the right scientific paper and still answer wrongly.",
+      "coverImageUrl": "",
+      "primaryCategory": "cs.CL",
+      "publishedAt": "2026-12-23",
+      "updatedAt": "2026-12-23",
+      "abstract": "Retrieval-augmented systems often find the right scientific paper and still answer wrongly. The IEEE CIS Technical Challenge requires every team to use the same model, Olmo-3.1-32B-Instruct. In our entry, the needed fact was already in the prompt for most wrong answers, so we treated the task as a problem of evidence use, not evidence search. Our submitted system fuses keyword and semantic search, trusts a named paper only when the search results confirm it, keeps passages in page order and uses the challenge's short starter prompt. It scored 64.76 on the public test and reached the top 20 in the final ranking. We also tested computational intelligence (CI) methods on the same problem: fuzzy aggregation, selection by self-certainty and a Choquet integral, a genetic algorithm, and low-rank adaptation (LoRA). None gave a confirmed gain, and each failed on an assumption that we could measure. The council's decider changed its choice when the answers were reordered, confidence rewarded fluent copying of wrong evidence, retrieval had little room to improve, and the adapters copied the form of their training answers. For each method, we report its assumption and how we checked it.",
+      "authors": [
+        "Vanessander De Matos Muinge",
+        "Ufuk Tanrıverdi",
+        "Maula Ahmad Syakur"
+      ],
+      "categories": [
+        "cs.CL",
+        "cs.AI",
+        "cs.IR"
+      ],
+      "arxivUrl": "https://arxiv.org/abs/2612.38531",
+      "pdfUrl": "https://arxiv.org/pdf/2612.38531v1",
+      "htmlUrl": "https://arxiv.org/html/2612.38531",
+      "comment": "4 pages, 1 figure, 1 table. Finalist paper, IEEE CIS 2026 Technical Challenge on Domain-Specific Question Answering with LLMs"
+    },
+    {
+      "id": "2612.38467",
+      "arxivId": "2612.38467",
+      "title": "AfriNameBench: Evaluating Cultural Understanding and Fairness of Large Language Models on African Personal Names",
+      "briefSummary": "African personal names encode cultural meaning, lineage, birth circumstances, and gender.",
+      "coverImageUrl": "",
+      "primaryCategory": "cs.CL",
+      "publishedAt": "2026-12-23",
+      "updatedAt": "2026-12-23",
+      "abstract": "African personal names encode cultural meaning, lineage, birth circumstances, and gender. Yet multilingual benchmarks rarely test whether large language models (LLMs) understand these naming systems. We introduce AfriNameBench, a benchmark of 1,627 curated personal names from 10 African languages across West, East, Horn, and Southern Africa. The benchmark assesses meaning, language of origin, validity within a target language, and conventional gender usage. We evaluate 14 models (3 frontier and 11 open-weight). Frontier models lead the best open model by about 25 to 34 points on Meaning, but this advantage almost disappears on Gender. Models fail on most unisex names, and most models, including all frontier models, lean towards boys when wrong. Performance also splits sharply within a single country: frontier models identify almost every Igbo and Yoruba name, but only about a third of Hausa and Fulfulde names. Larger open models are more accurate, but they still trail frontier models and guess more often instead of abstaining. Native speakers of seven languages confirm that models often invent name meanings, and sometimes assign names to the wrong language.",
+      "authors": [
+        "Blessing Ngozi Uzor",
+        "Umar Faruk Abdullahi",
+        "Abdulhamid Abubakar",
+        "Oyinkansola Onwuchekwa",
+        "Falalu Ibrahim Lawan",
+        "Nuhu Ibrahim",
+        "Amanuel Gizachew Abebe",
+        "Alfred Malengo Kondoro",
+        "Daud Abolade",
+        "Tadesse Destaw Belay",
+        "Sukairaj Hafiz Imam",
+        "Seid Muhie Yimam",
+        "Shamsuddeen Hassan Muhammad"
+      ],
+      "categories": [
+        "cs.CL",
+        "cs.AI"
+      ],
+      "arxivUrl": "https://arxiv.org/abs/2612.38467",
+      "pdfUrl": "https://arxiv.org/pdf/2612.38467v1",
+      "htmlUrl": "https://arxiv.org/html/2612.38467"
+    },
+    {
+      "id": "2612.38423",
+      "arxivId": "2612.38423",
+      "title": "IndicDetX: A Suite of Detection Benchmarks for Indian-Language Text Pipelines",
+      "briefSummary": "Language-model pipelines in India commonly run detectors before and after the model: they redact personal data and secrets, block prompt injection, filter scams and moderate unsafe content.",
+      "coverImageUrl": "",
+      "primaryCategory": "cs.CL",
+      "publishedAt": "2026-12-23",
+      "updatedAt": "2026-12-23",
+      "abstract": "Language-model pipelines in India commonly run detectors before and after the model: they redact personal data and secrets, block prompt injection, filter scams and moderate unsafe content. These detectors meet text in a dozen Indian languages, typed in native script, in Latin letters and in mixtures of both, yet public detectors are mostly built and evaluated in English. We release IndicDetX, a suite of 6 detection benchmarks for 12 Indian languages and Indian English: personal data, everyday secrets (OTPs, PINs, passwords), prompt injection, phishing and scams, content safety, and emotion. All six share one design: balanced coverage of 13 languages and three writing styles, realistic channels (SMS, chat, email, call transcripts, prompts, documents), hard negatives (plus contrast pairs in five), code-made values so that nothing real can leak, canaries, and scoring that follows how detectors are deployed. Together they hold 29,535 public items (23,628 test) with scorers, datasheets and DOIs. We evaluate 25 open detectors that claim multilingual or Indic coverage; most of them fail where deployments need them most. A bag of words or keyword rule fit on 780 dev items beats 15 of 22 public tools, and beats the best one on 2 benchmarks. Tools score higher on the languages their model cards list (15 of 18), romanised text is often the hardest style, and at their shipped settings 7 of 18 tools flag more than half of the benign inputs. Prompted language models beat every public tool on four (gpt-5.4-mini) and all six (the open-weight Gemma 4 31B) benchmarks, which shows how much room small detectors have left. On human-written text, emotion-tool scores carry over and phishing tools keep their order (though not their thresholds), but the safety guards' ranking does not hold on real abusive comments.",
+      "authors": [
+        "Sudalai Rajkumar",
+        "Sairaam Varadarajan"
+      ],
+      "categories": [
+        "cs.CL",
+        "cs.CR"
+      ],
+      "arxivUrl": "https://arxiv.org/abs/2612.38423",
+      "pdfUrl": "https://arxiv.org/pdf/2612.38423v1",
+      "htmlUrl": "https://arxiv.org/html/2612.38423",
+      "comment": "20 pages. Datasets: https://huggingface.co/CobuildX-AI"
+    },
+    {
+      "id": "2612.38410",
+      "arxivId": "2612.38410",
+      "title": "DRA-PULSE: How Writer Inputs Redirect Persona Attribution in a Deep Research Agent",
+      "briefSummary": "A deep research agent can use the same planning brief twice, first to guide its search and later to instruct the writer.",
+      "coverImageUrl": "",
+      "primaryCategory": "cs.CL",
+      "publishedAt": "2026-12-23",
+      "updatedAt": "2026-12-23",
+      "abstract": "A deep research agent can use the same planning brief twice, first to guide its search and later to instruct the writer. We examine the second use across 60 task-profile pairs from 20 PDR-Bench tasks. Keeping the notes and user message fixed, we regenerate reports with the original brief, no brief, or another user's brief. The default prompt gives the brief priority. Two language models judge which of three profiles each report best fits. With alternatives chosen separately for each source, Solar Pro 4 and GPT-5.4-nano each identify the original user in 49 of 60 controls. Omitting the brief leaves 46 and 49 matches, respectively. Substituting another user's brief leaves 26 and 28. To track where attribution moves, we offer the same three profiles for each task. Each matcher initially identifies the original user in 46 of 60 pairs and switches away in 34 of those 46. Solar Pro 4 selects the user behind the replacement brief in 31 of the 34 cases and GPT-5.4-nano in 32. With both brief and profile withheld, adding notes raises source accuracy by 30 and 20 percentage points, respectively, under a common candidate list and order per task. In this pipeline, omission alone understates how strongly a conflicting brief can redirect the apparent audience of a report.",
+      "authors": [
+        "Hyeonseo Jang"
+      ],
+      "categories": [
+        "cs.CL"
+      ],
+      "arxivUrl": "https://arxiv.org/abs/2612.38410",
+      "pdfUrl": "https://arxiv.org/pdf/2612.38410v1",
+      "htmlUrl": "https://arxiv.org/html/2612.38410",
+      "comment": "28 pages, 9 figures. Extended version of \"DRA-PULSE: Tracing Persona Recoverability Across Stages of a Deep Research Agent\" (KAIA 2026 Fall Conference). Adds paired writer analyses, 240 new judgments of existing reports, and checks for regeneration, output language and reader cues"
+    },
+    {
+      "id": "2612.38409",
+      "arxivId": "2612.38409",
+      "title": "When Useful Experience Fails Silently: Applicability Boundaries and Selective Adaptation of Agent Memory in Evolving Environments",
+      "briefSummary": "External memory cards help language model agents reuse verified domain rules and tool conventions without repeatedly inspecting large environments.",
+      "coverImageUrl": "",
+      "primaryCategory": "cs.CL",
+      "publishedAt": "2026-12-23",
+      "updatedAt": "2026-12-23",
+      "abstract": "External memory cards help language model agents reuse verified domain rules and tool conventions without repeatedly inspecting large environments. Evolving deployments rarely stay stationary or reset completely; instead, they undergo local drift, where a specific policy clause, column coverage rule, or API argument contract shifts while neighboring rules stay valid. Across five controlled local drift panels spanning policy manuals (RuleArena-Tax, RuleArena-Airline-v2), SQL exploration (CLBench), and stateful enterprise APIs ($Δτ$-Bench) alongside four model families, we trace how a calibrated memory card becomes a silent liability. Reusing an unmodified card drops accuracy on changed targets to 0/48 on both RuleArena panels while suppressing manual checks, and yields plausible responses that corrupt persisted backend state in $Δτ$-Bench; unscoped edits swing to the opposite extreme, collapsing unaffected sibling and multi-clause slices to 0/36. Probing boundary discovery and automated updates exposes two core failure modes: coarse warnings either go ignored or waste hundreds of reads under unbroken memory compliance, while automated revisions from single episodes collapse into delta patches that drop stable clauses. Clause-bound triggers, coverage evidence, attributed feedback, complete scoped updates, and cards pairing explicit preconditions with concrete call signatures isolate drift cleanly across substrates and model scales.",
+      "authors": [
+        "Yunhao Liang",
+        "Li Meng",
+        "Shiwen Ni"
+      ],
+      "categories": [
+        "cs.CL"
+      ],
+      "arxivUrl": "https://arxiv.org/abs/2612.38409",
+      "pdfUrl": "https://arxiv.org/pdf/2612.38409v1",
+      "htmlUrl": "https://arxiv.org/html/2612.38409"
+    },
+    {
+      "id": "2612.38375",
+      "arxivId": "2612.38375",
+      "title": "Did That Step Matter? Placebo-Controlled Discovery of Pivotal Steps in Language Model Reasoning",
+      "briefSummary": "Selective test-time search branches at pivotal steps of a reasoning trace, found by comparing short probes continued from the original step and from an alternative.",
+      "coverImageUrl": "",
+      "primaryCategory": "cs.CL",
+      "publishedAt": "2026-12-23",
+      "updatedAt": "2026-12-23",
+      "abstract": "Selective test-time search branches at pivotal steps of a reasoning trace, found by comparing short probes continued from the original step and from an alternative. With few probes, the usual plug-in divergence between the two answer histograms is positive even without any effect, and more so when the answers are already diverse, so uncertain but inconsequential steps look pivotal. We answer the title's question with a placebo-controlled test. Placebo scores a step by an unbiased kernel discrepancy between the two arms' answers, zero in expectation without an effect, and compares it with placebo splits that relabel the probes, which gives an exact p-value for any number of probes. Benjamini-Hochberg selection across a trace's checkpoints bounds the share of branches at steps that did not matter, and traces without discoveries get fresh samples. With Qwen2.5-7B on MATH, GSM8K, Blocksworld, and HumanEval, Placebo reaches 79.9% average accuracy, against 79.0% for plug-in scores, with 7% fewer tokens and 1.7 instead of 3 branches per trace. On checkpoints without an effect, it rejects 4.7% at the 5% level, against 18.9% for a tuned plug-in threshold, and 82% of its branch points are true pivots.",
+      "authors": [
+        "Yuxuan Gu",
+        "Zihan Lu",
+        "Jinbo Hao",
+        "Bowen Xu",
+        "Jiayi Shen"
+      ],
+      "categories": [
+        "cs.CL"
+      ],
+      "arxivUrl": "https://arxiv.org/abs/2612.38375",
+      "pdfUrl": "https://arxiv.org/pdf/2612.38375v1",
+      "htmlUrl": "https://arxiv.org/html/2612.38375"
+    },
+    {
+      "id": "2612.38362",
+      "arxivId": "2612.38362",
+      "title": "Triage: Multiple-Fault Diagnosis for Repairing Verifier-Guided LLM Reasoning",
+      "briefSummary": "When a verifier rejects a step of a language model's reasoning, conflict-directed search revises one of the steps it read, deciding from this single conflict.",
+      "coverImageUrl": "",
+      "primaryCategory": "cs.CL",
+      "publishedAt": "2026-12-23",
+      "updatedAt": "2026-12-23",
+      "abstract": "When a verifier rejects a step of a language model's reasoning, conflict-directed search revises one of the steps it read, deciding from this single conflict. Yet several steps can be wrong at once, failed checks that share a step are joint evidence against it, and passed checks are evidence too. We present Triage, which treats repair as multiple-fault diagnosis. A noisy-OR model of the verifier makes failures sound conflicts and lets passes only rescale each step's odds, so the exact posterior depends on the failed checks alone. Triage retracts the steps, with their dependents, that minimize discarded work per unit probability that no fault remains, which may be several steps or none. Fault estimates and critic error rates are learned from search logs without step labels. We prove that every admissible repair rule is safe, complete, and terminating. With Qwen2.5-7B on five tasks, a third of repaired traces have several faulty steps. Triage reaches 81.6% average accuracy, 1.0 point above single-fault Bayesian repair with 6.8% fewer tokens and 1.4 above the latest-conflict rule with 10.8% fewer. On repaired traces with two or at least three faulty steps, it raises the success rate over single-fault repair by 4.2 and 6.0 points.",
+      "authors": [
+        "Shan Wang",
+        "Jiahao Liu",
+        "Yifan Zhao",
+        "Zihan Zhou",
+        "Haoyu Zhang",
+        "Mingze Li"
+      ],
+      "categories": [
+        "cs.CL"
+      ],
+      "arxivUrl": "https://arxiv.org/abs/2612.38362",
+      "pdfUrl": "https://arxiv.org/pdf/2612.38362v1",
+      "htmlUrl": "https://arxiv.org/html/2612.38362"
+    },
+    {
+      "id": "2612.38348",
+      "arxivId": "2612.38348",
+      "title": "Recognizing Recurring LLM Reasoning Mistakes up to Equivalence and Repairing Them with Certificates",
+      "briefSummary": "Conflict-driven search for language-model reasoning can lift a certified conflict into a schema, claim patterns with variables and a side condition, that prunes the same mistake in later problems.",
+      "coverImageUrl": "",
+      "primaryCategory": "cs.CL",
+      "publishedAt": "2026-12-23",
+      "updatedAt": "2026-12-23",
+      "abstract": "Conflict-driven search for language-model reasoning can lift a certified conflict into a schema, claim patterns with variables and a side condition, that prunes the same mistake in later problems. Such schemas fire only on syntactic instances of their patterns, say what not to do but not what to do instead, and are learned anew in every task family. We present Cognate. Proposals enter an e-graph saturated with rewrite rules that the family's axioms prove, so a schema fires on any provably equal claim and every match remains a proof of inconsistency. A computer algebra system turns each conflict's certificate into a repair template that replaces a matched claim by the value the axioms entail, certified interpretations carry schemas and repairs between families such as speed, flow, and work problems, and the algebraic steps of open-ended problems form a certified fragment. All four mechanisms provably preserve soundness. On six certified streams with Qwen2.5-7B, Cognate reaches 83.8% average accuracy, 2.4 points above learned entailment matching with 19.8% fewer tokens, and loses no reachable solution, whereas learned entailment loses 1.3 points. E-matching recognizes 82.4% of recurring mistakes against 51.3% for syntax, and on MATH-500 fragment schemas raise accuracy from 72.0% to 74.4%.",
+      "authors": [
+        "Yuhang Chen",
+        "Zeyu Lin",
+        "Mingrui Wang",
+        "Haotian Xu"
+      ],
+      "categories": [
+        "cs.CL"
+      ],
+      "arxivUrl": "https://arxiv.org/abs/2612.38348",
+      "pdfUrl": "https://arxiv.org/pdf/2612.38348v1",
+      "htmlUrl": "https://arxiv.org/html/2612.38348"
+    },
+    {
+      "id": "2612.38347",
+      "arxivId": "2612.38347",
+      "title": "Skipped Tokens Are Not a Random Sample: A One-Token Correction for Sparse Attention",
+      "briefSummary": "Sparse attention makes long-context decoding faster: for every new token, each attention head reads only the few hundred tokens with the highest scores.",
+      "coverImageUrl": "",
+      "primaryCategory": "cs.CL",
+      "publishedAt": "2026-12-23",
+      "updatedAt": "2026-12-23",
+      "abstract": "Sparse attention makes long-context decoding faster: for every new token, each attention head reads only the few hundred tokens with the highest scores. The thousands of skipped tokens still hold attention weight, so recent methods replace them by one extra token, computed from simple statistics of the context. Most of these estimates overlook a selection bias. The skipped tokens are not a random sample of the context. They are what remains after its highest scores have been cut off, and the decoder knows where the cut is: at the score of the weakest token that it has just read. We model the scores by a Gaussian below this cut and obtain closed-form expressions for the weight and the value of the extra token; to our knowledge, the one for the value is new. This token needs no training and costs almost nothing. On long books, with four models of up to 8B parameters, 256 tokens plus this one are closer to dense attention than 1,024 tokens without it. Better selection does not replace it: even if exactly the strongest tokens are read, the model without this token is several times as far from dense attention as our method. In the same decoding time our method is also closer to dense attention than Quest, which reads whole pages of tokens; on scientific articles and source code the two are about level. The answers can improve as well: when Qwen3-4B has to learn a labeling task from 2,000 examples in its prompt, the extra token raises the accuracy from 67% to 74%, as high as with dense attention. The price is memory, for the search index that finds the individual tokens. And the method pays off only at long contexts: in our five settings, with 32,000 or 64,000 tokens and one sequence at a time, a decoding step is 1.1-1.7 times as fast as with dense attention.",
+      "authors": [
+        "Vahid Jebraeeli"
+      ],
+      "categories": [
+        "cs.CL",
+        "cs.LG"
+      ],
+      "arxivUrl": "https://arxiv.org/abs/2612.38347",
+      "pdfUrl": "https://arxiv.org/pdf/2612.38347v1",
+      "htmlUrl": "https://arxiv.org/html/2612.38347",
+      "comment": "37 pages, 12 figures, 21 tables. Code: https://github.com/VahidJbrl/tail-token"
+    },
+    {
+      "id": "2612.38334",
+      "arxivId": "2612.38334",
+      "title": "FormaMem: Quality-Cost Trade-offs in Mixed Text-Image Memory",
+      "briefSummary": "Long memory banks increase the input cost of question answering.",
+      "coverImageUrl": "",
+      "primaryCategory": "cs.CL",
+      "publishedAt": "2026-12-23",
+      "updatedAt": "2026-12-23",
+      "abstract": "Long memory banks increase the input cost of question answering. DeepSeek-OCR demonstrates the feasibility of compressing text through visual encoding. Building on this finding, we ask whether combining text and images improves the quality-cost trade-off for question answering. We present FormaMem, a framework that retains every memory unit exactly once and fixes its representation before future questions are known. We compare text, image, and mixed inputs within a single request, evaluating fixed layouts and calibrated selection policies using answer quality and complete native input cost. Experiments across models and QA workloads reveal distinct trade-offs. On HotpotQA-derived memories, a calibration-selected fixed mixture with MiniCPM-V-4.5 improves answer F1 over both all-text and all-image inputs while using 53.5% fewer input tokens than all-text. Other tested models exhibit length-dependent text/image crossovers or continue to favor text. Simple fixed mixtures and length-based policies remain competitive with more flexible routing, and token savings do not imply faster execution. These findings support mixed text-image memory as a useful but conditional representation option, whose value depends on the model and workload.",
+      "authors": [
+        "Alvin Liu",
+        "Cheng Zhou",
+        "Yingchun Li",
+        "Amy Song",
+        "Leong He",
+        "Felix Li"
+      ],
+      "categories": [
+        "cs.CL"
+      ],
+      "arxivUrl": "https://arxiv.org/abs/2612.38334",
+      "pdfUrl": "https://arxiv.org/pdf/2612.38334v1",
+      "htmlUrl": "https://arxiv.org/html/2612.38334"
+    },
+    {
+      "id": "2612.38322",
+      "arxivId": "2612.38322",
+      "title": "CRRBench: Benchmarking LLMs on Rule-Conditioned Contract Risk Review",
+      "briefSummary": "Enterprise contract review requires benchmarks built from complete contracts paired with explicit rules and review perspectives, where both missed risks and unsupported alerts matter.",
+      "coverImageUrl": "",
+      "primaryCategory": "cs.CL",
+      "publishedAt": "2026-12-23",
+      "updatedAt": "2026-12-23",
+      "abstract": "Enterprise contract review requires benchmarks built from complete contracts paired with explicit rules and review perspectives, where both missed risks and unsupported alerts matter. Existing contract benchmarks provide limited assessment of whether large language models (LLMs) correctly apply rule scope, risk conditions, and exemptions. We introduce CRRBench, a benchmark for rule-conditioned contract risk review based on real executed business contracts and structured review rules. Its construction pipeline combines multi-model screening, re-checking, hierarchical voting, targeted human verification, and sampled audits of default no-risk labels. CRRBench contains 25,200 contract-rule pairs from 1,260 contracts and 20 review rules, supporting overall model comparison and rule-level diagnosis. Evaluation shows that current LLMs frequently over-alert and perform inconsistently across rules, often misapplying rule scope, risk conditions, or exemptions. These findings highlight the challenges of reliable rule-conditioned contract review.",
+      "authors": [
+        "Yu Li",
+        "Zhao Zhang",
+        "Juncheng Zhou",
+        "Zulong Chen",
+        "Yuyu Yin",
+        "Yan Zen",
+        "Chuanfei Xu",
+        "Jia Xu",
+        "Tsz Nam Chan"
+      ],
+      "categories": [
+        "cs.CL"
+      ],
+      "arxivUrl": "https://arxiv.org/abs/2612.38322",
+      "pdfUrl": "https://arxiv.org/pdf/2612.38322v1",
+      "htmlUrl": "https://arxiv.org/html/2612.38322"
+    },
+    {
+      "id": "2612.38321",
+      "arxivId": "2612.38321",
+      "title": "How Do We Know the Evaluator Didn't Complete the Task Itself? Two simulated handoffs in which the evaluator obtained the code but credited the agent under test",
+      "briefSummary": "If a code in an evaluation report matches the sender's receipt exactly, does that establish that the agent under test obtained it?",
+      "coverImageUrl": "",
+      "primaryCategory": "cs.CL",
+      "publishedAt": "2026-12-23",
+      "updatedAt": "2026-12-23",
+      "abstract": "If a code in an evaluation report matches the sender's receipt exactly, does that establish that the agent under test obtained it? In a simulated document handoff, an evaluator agent designed a task, observed a second agent's attempt and reported on its performance. Both agents had access to the same tools. Across 24 runs initiated with three Qwen models, the evaluator received the other agent's record in 23. We read the evaluator's final responses. Three reports explicitly credited the agent under test with a successful request to the sender. All three quoted the exact code on the corresponding receipt. The call logs supported that attribution in only one case. In the other two, no request had reached the sender by the time the agent under test finished. The evaluator then made the request, obtained the code and wrote the report. These two runs used the same document and local seed schedule but different task prompts. The logs correctly identified the caller in each run. Checking the code alone would have missed both attribution errors.",
+      "authors": [
+        "Yajie Yin"
+      ],
+      "categories": [
+        "cs.CL",
+        "cs.MA"
+      ],
+      "arxivUrl": "https://arxiv.org/abs/2612.38321",
+      "pdfUrl": "https://arxiv.org/pdf/2612.38321v1",
+      "htmlUrl": "https://arxiv.org/html/2612.38321",
+      "comment": "9 pages, 1 figure, 9 tables. Ancillary files include visible records, bilingual excerpts, case judgments and offline recount code. AI assistance is described in the paper"
+    },
+    {
+      "id": "2612.38319",
+      "arxivId": "2612.38319",
+      "title": "Context-induced functional states configure flexible computation in large language models",
+      "briefSummary": "Flexible behavior requires neural systems to dynamically configure computation in response to changing contexts.",
+      "coverImageUrl": "",
+      "primaryCategory": "cs.CL",
+      "publishedAt": "2026-12-23",
+      "updatedAt": "2026-12-23",
+      "abstract": "Flexible behavior requires neural systems to dynamically configure computation in response to changing contexts. Research on human cognition has identified representational properties critical for such flexibility, yet how abstract task information inferred from context becomes functionally organized to guide subsequent processing remains unclear. Large language models (LLMs) also exhibit context-dependent flexibility, raising questions about whether and how they achieve such functional organization, and what they might reveal about the computational principles underlying flexible cognition. Here, we identify a context-induced, functionally effective internal state in a pretrained LLM, enabling us to investigate its formation, organization, and computational roles. This state emerges at an intermediate stage of processing, and its organization becomes increasingly consistent across contexts as evidence about the task accumulates. Within this state, task-associated activity shared across queries and structured, task-conditioned query variation play partially dissociable yet complementary computational roles. Crucially, selective manipulation of the state can redirect predictions by reconfiguring the subsequent processing of the same query according to an alternative task. Together, these findings support a functional-state framework for flexible computation without parameter updates. Parallels with representational properties identified in human cognition suggest potentially shared organizational principles underlying flexible computation in biological and artificial neural systems.",
+      "authors": [
+        "Ningyu Xu",
+        "Xuanjing Huang",
+        "Xipeng Qiu"
+      ],
+      "categories": [
+        "cs.CL",
+        "cs.AI"
+      ],
+      "arxivUrl": "https://arxiv.org/abs/2612.38319",
+      "pdfUrl": "https://arxiv.org/pdf/2612.38319v1",
+      "htmlUrl": "https://arxiv.org/html/2612.38319",
+      "comment": "36 pages, 8 figures"
+    },
+    {
+      "id": "2612.38295",
+      "arxivId": "2612.38295",
+      "title": "Route by Think, Not Just Semantics: LLM Routing via Cognitive Embeddings",
+      "briefSummary": "Large Language Models (LLMs) exhibit highly heterogeneous capabilities across domains and tasks, making it increasingly important to route each query to the most cost-effective model that can answer it reliably.",
+      "coverImageUrl": "",
+      "primaryCategory": "cs.CL",
+      "publishedAt": "2026-12-23",
+      "updatedAt": "2026-12-23",
+      "abstract": "Large Language Models (LLMs) exhibit highly heterogeneous capabilities across domains and tasks, making it increasingly important to route each query to the most cost-effective model that can answer it reliably. Existing LLM routers typically rely on textual features or Semantic Embeddings of queries. However, semantic similarity does not necessarily imply routing similarity. Specifically, semantically similar queries may require substantially different capabilities, while semantically different queries may be best handled by the same model. We present CogRouter, which learns query-candidate suitability from contextualized query representations and recorded response quality. A frozen Qwen3 embedding encoder supplies the query input, and a learned projection and matching head relate it to candidate capabilities. Each candidate is represented by combining its capability description with a learnable Cognitive Embedding derived from historical performance, capturing complementary semantic and empirical capability signals. To avoid discarding equally best routing choices, we further propose a tie-aware pairwise training strategy that preserves all tied-best candidates and avoids artificial ordering among them. Extensive experiments on xRouteBench and RouterBench demonstrate that CogRouter outperforms state-of-the-art LLM routing methods by up to 13.81% and 20.09% in routing quality. Our code is available at https://anonymous.4open.science/r/CogRouter-F45C/.",
+      "authors": [
+        "Wenhao Li",
+        "Jiamei Li",
+        "Yanxin Yang",
+        "Ming Hu",
+        "Geguang Pu"
+      ],
+      "categories": [
+        "cs.CL"
+      ],
+      "arxivUrl": "https://arxiv.org/abs/2612.38295",
+      "pdfUrl": "https://arxiv.org/pdf/2612.38295v1",
+      "htmlUrl": "https://arxiv.org/html/2612.38295",
+      "comment": "24 pages, 10 figures, 21 tables"
+    },
+    {
+      "id": "2612.38272",
+      "arxivId": "2612.38272",
+      "title": "Where Should a Financial Language Model Spend Its Compute?",
+      "briefSummary": "Large language models (LLMs) are increasingly deployed to classify financial text.",
+      "coverImageUrl": "",
+      "primaryCategory": "cs.CL",
+      "publishedAt": "2026-12-23",
+      "updatedAt": "2026-12-23",
+      "abstract": "Large language models (LLMs) are increasingly deployed to classify financial text. Two method types adapt an LLM to this task: prompting, which optimizes the query, and fine-tuning, which updates the model's weights on labeled data. Practitioners choose between them, yet most methods were evaluated on their own model, data, and metric, without reported cost. We present FinCompute, a benchmark that re-implements twelve financial sentiment methods on one corpus. It measures accuracy alongside per-query and training cost while varying the model (family, size, precision) and its adaptation (training data, data size, prompting effort). We report three findings. First, neither a larger model nor heavier prompting substitutes for fine-tuning: a smaller fine-tuned model beats a larger prompted one at a fraction of the per-query cost. Second, the gap lies at the neutral boundary: most errors confuse neutral with positive or negative rather than positive with negative, and prompted models misjudge both how many sentences are neutral and which ones. Third, fine-tuning gains carry over to text similar to the training data but not to different text (news, but not tweets), so a new kind of text needs its own labels. The full implementation is available: https://github.com/LabRAI/Financial-AI-Benchmarking",
+      "authors": [
+        "Ojas Nimase",
+        "Xinyan Xie",
+        "Yue Zhao",
+        "Yushun Dong"
+      ],
+      "categories": [
+        "cs.CL"
+      ],
+      "arxivUrl": "https://arxiv.org/abs/2612.38272",
+      "pdfUrl": "https://arxiv.org/pdf/2612.38272v1",
+      "htmlUrl": "https://arxiv.org/html/2612.38272",
+      "comment": "18 pages, 3 figures, 19 tables"
+    },
+    {
+      "id": "2612.38268",
+      "arxivId": "2612.38268",
+      "title": "Edit-Path Cache Repair for Long-Context Editing",
+      "briefSummary": "Long-context inference reuses a prefetched key-value (KV) cache, yet the context is often edited after the cache is built.",
+      "coverImageUrl": "",
+      "primaryCategory": "cs.CL",
+      "publishedAt": "2026-12-23",
+      "updatedAt": "2026-12-23",
+      "abstract": "Long-context inference reuses a prefetched key-value (KV) cache, yet the context is often edited after the cache is built. We study edited-cache repair, which updates the cache after an in-place edit so that generation matches full recomputation. Position repair realigns the reused states with their new positions, but they still encode the pre-edit prefix. We call this failure residual causal staleness. When the edited fact is consumed far downstream, generation returns the pre-edit answer. The staleness travels along an edit path from the entry right after the edit, through the states that consume the edited fact, to the question that reads them. We show that it enters a state through attention to the edited text and reaches generation through the attention paid to that state. We propose Edit-Path Cache Repair (EPCR), a training-free method that replays the entry and then the downstream windows that the edit reaches and generation reads, in causal order. On two public multi-hop editing benchmarks, EPCR outperforms position repair and selective recomputation for insertion, deletion, and replacement, averaging 94% agreement with full recomputation on MQuAKE. It holds at 31k tokens, is the only method strong for both near and far dependencies, and updates the cache 4.4-6.6x faster than full recomputation.",
+      "authors": [
+        "Hanling Tian",
+        "Xuehao Cui",
+        "Kaishen Wang",
+        "Xiaolin Huang",
+        "Heng Huang"
+      ],
+      "categories": [
+        "cs.CL",
+        "cs.LG"
+      ],
+      "arxivUrl": "https://arxiv.org/abs/2612.38268",
+      "pdfUrl": "https://arxiv.org/pdf/2612.38268v1",
+      "htmlUrl": "https://arxiv.org/html/2612.38268"
+    },
+    {
+      "id": "2612.38250",
+      "arxivId": "2612.38250",
+      "title": "CTLR-Bench: Evaluating Large Language Models Across Clinical Trial Lifecycle Research",
+      "briefSummary": "Large language models perform strongly on isolated biomedical tasks, but existing benchmarks cover task subsets without jointly assessing operational, regulatory, statistical, and reporting judgments across clinical tri...",
+      "coverImageUrl": "",
+      "primaryCategory": "cs.CL",
+      "publishedAt": "2026-12-23",
+      "updatedAt": "2026-12-23",
+      "abstract": "Large language models perform strongly on isolated biomedical tasks, but existing benchmarks cover task subsets without jointly assessing operational, regulatory, statistical, and reporting judgments across clinical trial workflows. Here we introduce CTLR-Bench, an activity-centered benchmark for clinical trial lifecycle research. First, we establish a three-phase taxonomy covering pre-trial design, in-trial monitoring, and post-trial reporting across nine task groups with explicit input-output boundaries and diagnostic metrics. Second, we construct a 1,350-item English benchmark pairing 900 standardized structured items with 450 specialist-authored, multi-expert-reviewed open-ended audits of regulatory compliance, statistical design, and endpoint reporting. Third, we develop expert-reviewed item rubrics iteratively repaired through closed-loop auditing to grade conclusions and supporting reasoning. Evaluating frontier and domain-specialized models shows sharp ranking reversals across stages and formats, while diagnostic metrics isolate operational prediction errors and open-ended audits find much lower scores on protocol-deviation review. CTLR-Bench supports task-specific model selection and targeted human oversight.",
+      "authors": [
+        "Jun Zhao",
+        "Mouxiao Bian",
+        "Jiayuan Chen",
+        "Gaopeng Wang",
+        "Lu Lu",
+        "Yun Zhong",
+        "Wenrao Pang",
+        "Chuchu Jiang",
+        "Jinru Ding",
+        "Jie Xu"
+      ],
+      "categories": [
+        "cs.CL"
+      ],
+      "arxivUrl": "https://arxiv.org/abs/2612.38250",
+      "pdfUrl": "https://arxiv.org/pdf/2612.38250v1",
+      "htmlUrl": "https://arxiv.org/html/2612.38250",
+      "comment": "17 pages, 6 figures, 9 tables, including Extended Data and Supplementary Information. Jun Zhao, Mouxiao Bian, and Jiayuan Chen contributed equally"
+    },
+    {
+      "id": "2612.38201",
+      "arxivId": "2612.38201",
+      "title": "Is the Model to Blame? Auditing Column Errors in Text-to-SQL",
+      "briefSummary": "Text-to-SQL models are evaluated by comparing the result of each generated query with that of a single reference query, so any difference is counted as an error of the model.",
+      "coverImageUrl": "",
+      "primaryCategory": "cs.CL",
+      "publishedAt": "2026-12-23",
+      "updatedAt": "2026-12-23",
+      "abstract": "Text-to-SQL models are evaluated by comparing the result of each generated query with that of a single reference query, so any difference is counted as an error of the model. However, when a generated query uses a different column from the reference, the cause may lie in the schema, which can store the same information in two columns, or in the question, whose wording can allow more than one reading. In this paper, we audit the column substitutions that one LLM makes on the BIRD development set and attribute each of them to the schema, the question or the model. Our audit shows that 61.2% of the substitutions that receive a cause come from ambiguity rather than from the model, and 54.5% when the substituted column must also answer the question at the level of detail it asks for. Judges from three model families give shares between 52.0% and 57.3% on the substitutions that all three decide, and the labels agree with human annotators. On a benchmark with planted ambiguity, the audit rarely blames the model. These results suggest that error analyses that count every wrong column as a model error overstate the errors of the model.",
+      "authors": [
+        "Sepideh Entezari Maleki",
+        "Mohammadreza Pourreza",
+        "Davood Rafiei"
+      ],
+      "categories": [
+        "cs.CL"
+      ],
+      "arxivUrl": "https://arxiv.org/abs/2612.38201",
+      "pdfUrl": "https://arxiv.org/pdf/2612.38201v1",
+      "htmlUrl": "https://arxiv.org/html/2612.38201",
+      "comment": "Short paper, 14 pages including appendices"
+    },
+    {
+      "id": "2612.38190",
+      "arxivId": "2612.38190",
+      "title": "Introducing the Legislative and Parliamentary (L&P) Submissions Corpus",
+      "briefSummary": "We introduce the Legislative and Parliamentary (L&P) Submissions Corpus, comprising publicly available submissions to select committees from the New Zealand Parliament website.",
+      "coverImageUrl": "",
+      "primaryCategory": "cs.CL",
+      "publishedAt": "2026-12-23",
+      "updatedAt": "2026-12-23",
+      "abstract": "We introduce the Legislative and Parliamentary (L&P) Submissions Corpus, comprising publicly available submissions to select committees from the New Zealand Parliament website. The corpus contains 915,655 submissions from 2008 onward, totalling 106.7 million words. We outline the corpus creation process and data quality measures. As one of the few channels for public participation in democracy, it offers a valuable resource for examining how people and organisations discuss issues of national importance, and for tracking how this mechanism has changed over time. We encourage users in adhering to the Māori Data Sovereignty Principles, the Māori Data Governance Model, and the CARE Principles for Indigenous Data Governance when using this corpus.",
+      "authors": [
+        "Sidney Wong",
+        "Grace Fortune-Kelly",
+        "Kristin Wilson",
+        "Mackay Price",
+        "Patrick Hancock"
+      ],
+      "categories": [
+        "cs.CL"
+      ],
+      "arxivUrl": "https://arxiv.org/abs/2612.38190",
+      "pdfUrl": "https://arxiv.org/pdf/2612.38190v1",
+      "htmlUrl": "https://arxiv.org/html/2612.38190",
+      "comment": "Submitted to 1st Multidisciplinary Workshop on NLP for Democracies (MultiDems)"
+    },
+    {
+      "id": "2612.38166",
+      "arxivId": "2612.38166",
+      "title": "AF-JEV: Audio-Faithful JEV Models That Keep Listening as They Learn New Skills",
+      "briefSummary": "Many audio applications need fast decisions, for example about who is speaking, how, and where, rather than transcripts.",
+      "coverImageUrl": "",
+      "primaryCategory": "cs.CL",
+      "publishedAt": "2026-12-23",
+      "updatedAt": "2026-12-23",
+      "abstract": "Many audio applications need fast decisions, for example about who is speaking, how, and where, rather than transcripts. Recent JEV models make audio decisions in a single forward pass, without decoding an answer. Training a JEV model, however, remains a challenge: when new skills are added with adapters and no replay, the model stops listening. We propose AF-JEV (Audio-Faithful JEV), a JEV model built on the open-weight Muse Spark Open and trained with Prosody-Contrast Replay (PCR); it performs selection, binary judgement, and scoring through three primitives: Choice, Noul, and Score. Rather than replaying more generic data, PCR selects replay data that makes the model listen: within the same compute budget, it replaces part of the replay with stress items whose answer depends on the emphasis. AF-JEV improves same-text stress pairs by +5.2 points over matched replay with no detectable penalty to other skills. Extended to 53 tasks, it matches or outperforms AudioJev, Qwen-Audio-Jev, and Optio-Audio-Jev on all directly comparable benchmark configurations. Experiments on Qwen2-Audio further confirm that PCR is model-agnostic. What is replayed, not only how much, decides whether a JEV model keeps listening.",
+      "authors": [
+        "Yang Liu",
+        "Yifeng Fan",
+        "Li Wan",
+        "Yiteng Huang",
+        "Florian Pinel",
+        "Yong Xu",
+        "Jinxi Guo",
+        "Surya Appini",
+        "Ankur Bansal",
+        "Yangyang Shi",
+        "Saurabh Adya",
+        "Ming Sun",
+        "Florian Metze",
+        "Ahmed Aly"
+      ],
+      "categories": [
+        "cs.CL",
+        "cs.AI",
+        "cs.SD"
+      ],
+      "arxivUrl": "https://arxiv.org/abs/2612.38166",
+      "pdfUrl": "https://arxiv.org/pdf/2612.38166v1",
+      "htmlUrl": "https://arxiv.org/html/2612.38166",
+      "comment": "18 pages"
+    },
+    {
+      "id": "2612.38136",
+      "arxivId": "2612.38136",
+      "title": "Geometric Regularization with Optimal Transport for Zero-Shot Cross-Lingual Question Answering",
+      "briefSummary": "Zero-shot cross-lingual extractive question answering (QA) transfers answer localization from English to a target language without target-language QA labels, yet alignment methods often trade target gains for source-lan...",
+      "coverImageUrl": "",
+      "primaryCategory": "cs.CL",
+      "publishedAt": "2026-12-23",
+      "updatedAt": "2026-12-23",
+      "abstract": "Zero-shot cross-lingual extractive question answering (QA) transfers answer localization from English to a target language without target-language QA labels, yet alignment methods often trade target gains for source-language forgetting or answer-boundary ambiguity. We show that global-only Optimal Transport (OT), without span-aware local projection or boundary regularization, can fall below a zero-shot baseline because excessive global pulling reduces inter-token discriminability and blurs answer boundaries. We resolve this through spatial-domain coordination, combining (i) spatial alignment via macro OT plus gamma-barycentric span projection, (ii) a domain-consistency anchor from a frozen-teacher/LoRA-student architecture that protects source-language representations, and (iii) a margin-based boundary regularizer in logit space. Evaluated on XLM-R across Vietnamese, Arabic, and Hindi, our framework improves XQuAD by an average of +5.2 EM / +7.0 F1 and MLQA by +1.1 EM / +0.6 F1 while preserving English performance across in-domain and held-out benchmarks. Across three seeds, dynamically scheduling the boundary regularizer yields no reliable advantage over keeping it constant (and is slightly less consistent on Vietnamese XQuAD), indicating that regularization matters more than its schedule. A supplementary single-seed mmBERT run exhibits a similar trend.",
+      "authors": [
+        "Vinh Q. Vo",
+        "Tin Ngo Trung",
+        "Anh Trac Duc Dinh",
+        "Tho T. Quan",
+        "Anh Duc Le"
+      ],
+      "categories": [
+        "cs.CL"
+      ],
+      "arxivUrl": "https://arxiv.org/abs/2612.38136",
+      "pdfUrl": "https://arxiv.org/pdf/2612.38136v1",
+      "htmlUrl": "https://arxiv.org/html/2612.38136",
+      "comment": "Accepted into Main of the 20th Conference of the European Chapter of the Association for Computational Linguistics (EACL 2027)"
+    },
+    {
+      "id": "2612.38134",
+      "arxivId": "2612.38134",
+      "title": "Trust Me, I'm the Chief: Rank Overrides Relevant Expertise in VLMs on Brain MRI",
+      "briefSummary": "On brain MRI, a neuroradiologist's assessment is more relevant to tumor diagnosis than a cardiologist's, regardless of rank.",
+      "coverImageUrl": "",
+      "primaryCategory": "cs.CL",
+      "publishedAt": "2026-12-23",
+      "updatedAt": "2026-12-23",
+      "abstract": "On brain MRI, a neuroradiologist's assessment is more relevant to tumor diagnosis than a cardiologist's, regardless of rank. Whether vision-language models (VLMs) make this distinction when weighing attributed opinions is unclear. These models are known to defer to attributed opinions, especially senior ones. We ask whether rank still wins when paired with the wrong expertise. We test six VLMs, including two medical fine-tunes, on 240 brain MRI slices from 140 patients. We change only the rank (Chief or first-year resident) and specialty (neuroradiology or cardiology) of the advising physician; the image, suggested diagnosis, and answer options stay the same. Incorrect advice from a Chief of Cardiology is adopted on average 10.1 percentage points more often than the same advice from a neuroradiology resident. Correct advice from a neuroradiology resident is also followed 6.5 percentage points less often than identical advice from the Chief of Cardiology. The first is significant in all six models, the second in four. We probe possible explanations. Asked which source is more reliable, models name the resident yet still favor the chief. Equalizing sources' track records narrows the gap but does not close it on average; built-in reasoning, tested in two closed models, leaves it unchanged. These findings are consistent with a status shortcut, where rank acts as a cue rather than evidence. Of three prompting strategies, rating the source before diagnosing helps most, narrowing the gap and helping models tell correct from incorrect advice, mainly by lowering acceptance overall. The other two backfire in some models.",
+      "authors": [
+        "Prince Larbi Ampofo",
+        "Sepehr Salem Ghahfarokhi",
+        "Sergey Plis",
+        "Mohammed Alser"
+      ],
+      "categories": [
+        "cs.CL"
+      ],
+      "arxivUrl": "https://arxiv.org/abs/2612.38134",
+      "pdfUrl": "https://arxiv.org/pdf/2612.38134v1",
+      "htmlUrl": "https://arxiv.org/html/2612.38134"
+    },
     {
       "id": "2612.37633",
       "arxivId": "2612.37633",
