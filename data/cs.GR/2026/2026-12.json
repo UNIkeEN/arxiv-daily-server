@@ -1,10 +1,75 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-31T09:42:49Z",
+  "generatedAt": "2027-01-01T10:00:37Z",
   "category": "cs.GR",
   "yearMonth": "2026-12",
-  "paperCount": 73,
+  "paperCount": 76,
   "papers": [
+    {
+      "id": "2612.51075",
+      "arxivId": "2612.51075",
+      "title": "CATCH: Conservative Analytic Tile Coverage Hierarchy for Nonlinear 3D Gaussian Splatting",
+      "briefSummary": "CATCH (Conservative Analytic Tile Coverage Hierarchy) is a training-free method for deciding which image tiles a 3D Gaussian can reach through nonlinear and rolling-shutter cameras.",
+      "coverImageUrl": "",
+      "primaryCategory": "cs.GR",
+      "publishedAt": "2026-12-31",
+      "updatedAt": "2026-12-31",
+      "abstract": "CATCH (Conservative Analytic Tile Coverage Hierarchy) is a training-free method for deciding which image tiles a 3D Gaussian can reach through nonlinear and rolling-shutter cameras. It replaces 3DGUT's 7-point Unscented Transform (UT) so wide-angle fisheye, telephoto, and moving sensors used in autonomous vehicles, drones, and robotics do not lose visible geometry. A 7-point UT can miss the edges of large, peripheral, or moving Gaussians while running extra nonlinear projections on typical splats. Once a tile is discarded early, exact 3D-ray shading cannot recover what was dropped. CATCH reuses the camera derivative already computed for antialiasing on small splats, bounds difficult projections geometrically, and prunes empty tiles using the rays the camera actually samples. Across twelve static 4K SciArt views, CATCH matches its own unpruned reference pixel for pixel in both a research and a production renderer. In the research renderer, it sorts fewer splat-tile pairs than UT (93.67M vs. 94.18M), whose image differs at 25.7M pixels. Under 4K rolling shutter, CATCH matches the swept reference across all 99.53M pixels, while UT omits 2,139,459 splat-tile pairs with a valid hit. These misses come from sampling seven points, not from a slow implementation: speeding UT up left its static images unchanged. CATCH can be both more correct and faster than a highly optimized UT: in the research renderer, against the fastest UT variant we built, it had lower median and p95 frame times in all eight static 4K tests on L40S and A10G GPUs, with 3-12% faster culling and tile emission. We also machine-check 89 algebraic and discrete statements in Lean 4 and test the continuous and floating-point steps separately.",
+      "authors": [
+        "Cosmin Bararu"
+      ],
+      "categories": [
+        "cs.GR",
+        "cs.CV"
+      ],
+      "arxivUrl": "https://arxiv.org/abs/2612.51075",
+      "pdfUrl": "https://arxiv.org/pdf/2612.51075v1",
+      "htmlUrl": "https://arxiv.org/html/2612.51075",
+      "comment": "13 pages, 11 figures, 3 tables, 1 algorithm. 89 theorems verified across 19 zero-dependency Lean 4.37.1 modules; accompanied by a 14-page technical supplement"
+    },
+    {
+      "id": "2612.51054",
+      "arxivId": "2612.51054",
+      "title": "PrefixSplat: Shared Level of Detail for Multi-Camera Gaussian Splatting",
+      "briefSummary": "PrefixSplat is a training-free level-of-detail algorithm for 3D Gaussian splatting.",
+      "coverImageUrl": "",
+      "primaryCategory": "cs.GR",
+      "publishedAt": "2026-12-31",
+      "updatedAt": "2026-12-31",
+      "abstract": "PrefixSplat is a training-free level-of-detail algorithm for 3D Gaussian splatting. Its goal is to preserve more visible detail at the same rendering budget, using a single scene shared by many cameras, as in autonomous vehicles and drones. Sensor simulation for driving, aerial autonomy, and robotics renders city-scale scenes through wide-angle and telephoto cameras at the same time. Many level-of-detail methods retrain each scene, store separate levels, or apply one scene-wide cutoff. PrefixSplat orders the original splats once per spatial block. Every camera reads from the start of a block and stops where it needs, so the longest request contains all shorter ones. In four-camera tests, PrefixSplat lowered mean perceptual error relative to block-matched PRoGS in all nine combinations of three scenes and three lens groups at equal per-block counts. Sharing one range needed 25.7--29.8% fewer distinct original records than separate per-level copies. Across eight public scenes (57.2M splats), replacing eight fitted coarse splats with sixteen originals raised near-view error by 53--156%; a four-byte lower-convex-hull summary per block guides when upgrading pays off. In offline tests at an equal tile limit, its color-and-coverage rule had lower mean error than screen density, discrete levels, and offline error curves in all 35 eligible conditions. Against screen density, the average reduction was 25.9% on standard scenes and 12.8% on cities. On one NVIDIA L40S at native resolution, one lightweight visibility pass lowered foreground error in all six multi-camera rigs against screen-density selection at matched GPU time (10.1% on average). Eleven synchronized native 4K cameras (91.2M pixels per step) ran at a median 51--52 FPS from one shared scene.",
+      "authors": [
+        "Cosmin Bararu"
+      ],
+      "categories": [
+        "cs.GR",
+        "cs.CV"
+      ],
+      "arxivUrl": "https://arxiv.org/abs/2612.51054",
+      "pdfUrl": "https://arxiv.org/pdf/2612.51054v1",
+      "htmlUrl": "https://arxiv.org/html/2612.51054",
+      "comment": "16 pages, 13 figures, 8 tables, 1 algorithm. Accompanied by companion Lean 4 proofs and a 49-page technical supplement"
+    },
+    {
+      "id": "2612.50436",
+      "arxivId": "2612.50436",
+      "title": "Towards proving R(5, 5) = 43: A reduction to three completion problems on K43",
+      "briefSummary": "We reduce the conjecture $R(5,5)=43$ to three explicit edge-colouring problems on $K_{43}$.",
+      "coverImageUrl": "",
+      "primaryCategory": "cs.GR",
+      "publishedAt": "2026-12-31",
+      "updatedAt": "2026-12-31",
+      "abstract": "We reduce the conjecture $R(5,5)=43$ to three explicit edge-colouring problems on $K_{43}$. Each asks whether a partial colouring can be completed without a monochromatic $K_5$, subject to degree bounds. The largest degree in either colour must be 22, 23 or 24. We fix 129 of the 903 pairs in each of the first two cases and 191 in the third. The conjecture holds if and only if all three completion problems are insoluble. The key computer-assisted step places a common pattern of 40 pairs in every red--blue colouring of $K_{18}$ avoiding a red $K_5$ and a blue $K_4$. This step uses $1\\,584$ certificates, each accepted by two independent checkers. A second reduction avoids that computation and fixes 115, 115 and 184 pairs. Both reductions use the published order-24 classification for the last case. Lean~4 verifies the two equivalences with explicit inputs for published results and, in the first, finite evidence. The completion problems remain open.",
+      "authors": [
+        "Liyun Dai"
+      ],
+      "categories": [
+        "cs.GR"
+      ],
+      "arxivUrl": "https://arxiv.org/abs/2612.50436",
+      "pdfUrl": "https://arxiv.org/pdf/2612.50436v1",
+      "htmlUrl": "https://arxiv.org/html/2612.50436",
+      "comment": "60 pages"
+    },
     {
       "id": "2612.47772",
       "arxivId": "2612.47772",
